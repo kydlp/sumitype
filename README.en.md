@@ -57,6 +57,8 @@ That decision became the backbone of this product: **how many people actually ta
 
 This is the one UX decision I care about most. A typical 5-point Likert scale often runs into "none of these options quite fit me." So instead, I used a CliftonStrengths-style layout: **two opposing statements placed left and right, with the center reserved for "neither / doesn't apply."** Respondents only have to think "which one am I closer to, A or B" — which removes the pressure of forcing your answer into a mold that doesn't fit.
 
+![Two-sided CliftonStrengths-style question with a 20-second timer](docs/screenshots/quiz.png)
+
 ## Design Philosophy
 
 - **Reach beats precision.** A diagnostic too refined for anyone to bother with loses to one that's pop and spreads (see: The Pivot, above).
@@ -87,6 +89,8 @@ Result encoded as Base62 (with checksum) → share code / #r= / #compare=
 - **Resume on interruption**: every answer is saved to `sessionStorage`, so an accidental reload picks up right where you left off.
 - **Backward-compatible share codes**: the new format adds a 1-digit checksum plus a version marker (a `~` prefix), cutting single-character-typo misidentification from roughly 14% down to under 2%. Codes generated in the old format still decode exactly as before.
 
+![Result screen — sumitype, rarity, "how you live" bullets, and the MBTI × type combo](docs/screenshots/result.png)
+
 ## The 8 Value Axes and 8 Types
 
 **8 axes (CATS)**
@@ -101,6 +105,8 @@ Result encoded as Base62 (with checksum) → share code / #r= / #compare=
 | future | Future Forward 🔮 | Chooses today with a partner, children, or aging in mind |
 | stable | Stability Anchor ⚓ | Grounds life in predictability, continuity, and security |
 | fluid | Flow Explorer 🌊 | Stays open to change, movement, and the unknown |
+
+![The 8-axis value balance shown in a result](docs/screenshots/axes.png)
 
 **8 types (TYPES)**
 
