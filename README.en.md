@@ -8,7 +8,7 @@ A web diagnostic that visualizes your values about *where to live* across 8 axes
 
 **Live**: [sumitype.com](https://sumitype.com/) · [English](https://sumitype.com/en/) · [한국어](https://sumitype.com/ko/)
 
-![sumitype](docs/screenshots/hero.png)
+![sumitype landing screen (MBTI × where to live)](docs/screenshots/hero.png)
 
 ---
 
