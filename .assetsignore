@@ -1,0 +1,11 @@
+wrangler.toml
+worker.js
+README.md
+改善プラン.md
+archive/
+.wrangler/
+.claude/
+.playwright-mcp/
+.git/
+.assetsignore
+CLAUDE.md

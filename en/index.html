@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sumitype 16Personalities Edition ─ Your Living Map</title>
+    <meta name="description"
+        content="16 personality types × where you truly want to live. A 35-question instinct-based quiz that maps your real housing vibe on a chart. Even more fun when you compare with friends.">
+    <meta name="keywords"
+        content="16Personalities, personality types, where to live, quiz, sumitype, housing personality, dream city, moving, relocation, compatibility, free quiz">
+    <meta name="theme-color" content="#7c6bff">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://sumitype.com/en/">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:site_name" content="Sumitype">
+    <meta property="og:title" content="Sumitype 16Personalities Edition ─ Your Living Map">
+    <meta property="og:description"
+        content="16 types × 35 instinct questions. Discover where your soul truly wants to live — mapped on a chart. Super fun to compare with friends.">
+    <meta property="og:image" content="https://sumitype.com/ogp.png?v=2">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Sumitype 16Personalities Edition ─ Your Living Map">
+    <meta name="twitter:description" content="16 types × 35 instinct questions that reveal where you actually belong.">
+    <meta name="twitter:image" content="https://sumitype.com/ogp.png?v=2">
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🗾</text></svg>">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <link rel="preload"
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&family=Playfair+Display:wght@400;700&display=swap"
+        as="style">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&family=Playfair+Display:wght@400;700&display=swap"
+        rel="stylesheet">
+    <link rel="canonical" href="https://sumitype.com/en/">
+    <link rel="alternate" hreflang="ja" href="https://sumitype.com/">
+    <link rel="alternate" hreflang="en" href="https://sumitype.com/en/">
+    <link rel="alternate" hreflang="ko" href="https://sumitype.com/ko/">
+    <link rel="alternate" hreflang="x-default" href="https://sumitype.com/">
+    <link rel="stylesheet" href="../style.css">
+    <style>:root{--font-disp:'Playfair Display',serif;--font-body:'Inter',sans-serif;}</style>
+    <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Sumitype 16Personalities Edition",
+    "url": "https://sumitype.com",
+    "description": "16 personality types × where you truly want to live. A fun 35-question quiz that maps your housing vibe.",
+    "applicationCategory": "LifestyleApplication",
+    "operatingSystem": "Web",
+    "offers": {
+      "@type": "AggregateOffer",
+      "lowPrice": "0",
+      "highPrice": "300",
+      "priceCurrency": "USD",
+      "offerCount": "2"
+    },
+    "inLanguage": "en",
+    "author": {
+      "@type": "Organization",
+      "name": "Sumitype",
+      "url": "https://sumitype.com"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "What is the Sumitype quiz?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Sumitype combines your 16-type personality with a 35-question instinct quiz to analyze your 'true housing vibe' across 8 value axes. Results are mapped on a scatter chart you can compare with friends."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How long does the quiz take?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "About 7 minutes for all 35 questions. Each question has a 20-second timer to keep answers instinctive."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What is the detailed report?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "An AI-generated deep analysis of your results, including value insights, a vision of your life 10 years from now, and interpretation of your inner conflicts. Available for 300 JPY (tax included)."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+
+<body>
+    <div class="theme-toggle">
+        <label class="toggle-switch" title="Toggle Dark/Light Mode">
+            <input type="checkbox" id="theme-checkbox" aria-label="Dark mode toggle">
+            <div class="toggle-track"></div>
+            <div class="toggle-thumb" id="toggle-thumb">☀️</div>
+        </label>
+    </div>
+
+    <!-- TOP -->
+    <div id="screen-top" class="screen active">
+        <div id="partner-banner" class="partner-banner" style="display:none"></div>
+        <p class="top-badge">16 Types × Where to Live</p>
+        <h1 class="top-title">Sumitype<br>16P Edition</h1>
+        <p class="top-tagline">35 quick instinct questions<br>that reveal your real housing vibe</p>
+        <div class="top-features">
+            <span><i class="ax-ico ax-nature"></i>8-Axis Deep Analysis</span>
+            <span><i class="ax-ico ax-future"></i>Instinct Timer</span>
+            <span><i class="ax-ico ax-fluid"></i>Answer Time Analytics</span>
+            <span><i class="ax-ico ax-social"></i>Compare with Friends</span>
+        </div>
+        <button class="btn-primary" id="btn-start">Start Quiz →</button>
+        <p class="top-note">35 Questions ／ ~7 Minutes ／ Free</p>
+        <div class="top-restore">
+            <button class="top-restore-link" id="btn-restore-open">Restore result with code</button>
+        </div>
+    </div>
+
+    <!-- HOW TO PLAY -->
+    <div id="screen-howto" class="screen">
+        <div class="howto-box">
+            <div class="howto-title">How the Quiz Works</div>
+            <div class="howto-items">
+                <div class="howto-item"><span class="howto-num">1</span>
+                    <div>Choose the statement that <strong>feels more like you</strong></div>
+                </div>
+                <div class="howto-item"><span class="howto-num">2</span>
+                    <div>If neither feels right, pick the <strong>middle</strong> option</div>
+                </div>
+                <div class="howto-item"><span class="howto-num">3</span>
+                    <div>Each question has a <strong>20-second</strong> timer (timeout = neutral)</div>
+                </div>
+            </div>
+            <div class="howto-warn">You can’t go back. Answer with your gut!</div>
+            <button class="btn-primary" id="btn-howto-next" disabled>Next</button>
+            <div class="howto-countdown" id="howto-countdown"></div>
+        </div>
+    </div>
+
+    <!-- MBTI SELECT -->
+    <div id="screen-mbti" class="screen">
+        <p class="mbti-heading">What's your 16 type?</p>
+        <div class="age-input-wrap">
+            <label class="age-label" for="age-input">Age</label>
+            <input class="age-input" id="age-input" type="number" min="10" max="99" placeholder="25"
+                inputmode="numeric">
+            <span class="age-suffix">years old</span>
+        </div>
+        <p class="mbti-sub">Enter your age and tap your type</p>
+        <div class="mbti-grid disabled" id="mbti-grid">
+            <div class="mbti-group-label">Analysts</div>
+            <button class="mbti-btn" data-type="INTJ">INTJ</button>
+            <button class="mbti-btn" data-type="INTP">INTP</button>
+            <button class="mbti-btn" data-type="ENTJ">ENTJ</button>
+            <button class="mbti-btn" data-type="ENTP">ENTP</button>
+            <div class="mbti-group-label">Diplomats</div>
+            <button class="mbti-btn" data-type="INFJ">INFJ</button>
+            <button class="mbti-btn" data-type="INFP">INFP</button>
+            <button class="mbti-btn" data-type="ENFJ">ENFJ</button>
+            <button class="mbti-btn" data-type="ENFP">ENFP</button>
+            <div class="mbti-group-label">Sentinels</div>
+            <button class="mbti-btn" data-type="ISTJ">ISTJ</button>
+            <button class="mbti-btn" data-type="ISFJ">ISFJ</button>
+            <button class="mbti-btn" data-type="ESTJ">ESTJ</button>
+            <button class="mbti-btn" data-type="ESFJ">ESFJ</button>
+            <div class="mbti-group-label">Explorers</div>
+            <button class="mbti-btn" data-type="ISTP">ISTP</button>
+            <button class="mbti-btn" data-type="ISFP">ISFP</button>
+            <button class="mbti-btn" data-type="ESTP">ESTP</button>
+            <button class="mbti-btn" data-type="ESFP">ESFP</button>
+        </div>
+    </div>
+
+    <!-- QUIZ -->
+    <div id="screen-quiz" class="screen">
+        <div class="quiz-progress-wrap">
+            <div class="quiz-progress-label"><span id="q-label">Q1 / 35</span><span id="q-pct">0%</span></div>
+            <div class="quiz-progress-track">
+                <div class="quiz-progress-bar" id="progress-bar" style="width:0%"></div>
+            </div>
+        </div>
+        <div class="quiz-timer-wrap">
+            <div class="quiz-timer-bar" id="quiz-timer-bar"></div>
+        </div>
+        <div class="quiz-timer-num" id="quiz-timer-num">20</div>
+        <div class="quiz-body">
+            <div class="quiz-q-num" id="q-num">01</div>
+            <div class="likert-wrap quiz-anim-enter" id="likert-wrap">
+                <div class="likert-labels">
+                    <div class="likert-label left" id="label-left"></div>
+                    <div class="likert-label right" id="label-right"></div>
+                </div>
+                <div class="likert-scale" id="likert-scale">
+                    <div class="likert-dot" data-val="1"></div>
+                    <div class="likert-dot" data-val="2"></div>
+                    <div class="likert-dot mid" data-val="3"></div>
+                    <div class="likert-dot" data-val="4"></div>
+                    <div class="likert-dot" data-val="5"></div>
+                </div>
+                <div class="likert-hint"><span>← Feels like me</span><span>Neutral</span><span>Feels like me →</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- RESULT -->
+    <div id="screen-result" class="screen">
+        <div class="result-hero">
+            <div class="result-hero-bg"></div>
+            <div class="result-badge-text" id="result-badge-text">Your Sumitype is</div>
+            <div class="result-emoji" id="result-emoji"></div>
+            <div class="result-type-name" id="result-type-name"></div>
+            <div class="result-mbti-combo" id="result-mbti-combo"></div>
+            <div class="result-catch" id="result-catch"></div>
+            <div class="rarity-badge" id="rarity-badge" style="display:none"></div>
+            <div class="result-scroll-hint" id="result-scroll-hint" aria-hidden="true">↓</div>
+        </div>
+        <div class="result-cards">
+            <!-- 01 Aruaru -->
+            <div class="result-card fade-in" id="card-aruaru">
+                <div class="result-card-head"><span class="card-num">01</span>Your Housing Habits</div>
+                <div class="aruaru-list" id="aruaru-list"></div>
+            </div>
+            <!-- 02 MBTI × Type combo -->
+            <div class="result-card fade-in" id="card-combo" style="animation-delay:0.05s">
+                <div class="result-card-head" id="combo-head"><span class="card-num">02</span>Your Housing Style</div>
+                <div class="combo-desc" id="combo-desc"></div>
+            </div>
+            <!-- 03 City stories + Japan map -->
+            <div class="result-card fade-in" id="card-cities" style="animation-delay:0.08s">
+                <div class="result-card-head"><span class="card-num">03</span>What if you lived here?<span class="head-spacer"></span>
+                    <button class="city-shuffle-btn" id="city-shuffle" title="Shuffle">⇄</button>
+                </div>
+                <div class="jmap-wrap">
+                    <div class="jmap" id="jmap"></div>
+                    <div class="jmap-caption" id="jmap-caption"></div>
+                </div>
+                <div class="city-stories" id="city-stories"></div>
+            </div>
+            <!-- 04 Scatter -->
+            <div class="result-card fade-in" style="animation-delay:0.1s">
+                <div class="result-card-head"><span class="card-num">04</span>Your Position</div>
+                <div class="scatter-body">
+                    <div class="scatter-canvas-wrap">
+                        <canvas class="scatter-canvas" id="scatter-canvas" width="400" height="400"></canvas>
+                        <div class="scatter-axis-label left">Connection-Focused</div>
+                        <div class="scatter-axis-label right">My Pace</div>
+                        <div class="scatter-axis-label top">Nature &amp; Chill</div>
+                        <div class="scatter-axis-label bottom">City &amp; Convenience</div>
+                    </div>
+                </div>
+                <div class="scatter-quadrant-desc" id="scatter-desc"></div>
+            </div>
+            <!-- 05 Axes (DNA + 8 bars merged) -->
+            <div class="result-card fade-in" id="card-axes" style="animation-delay:0.13s">
+                <div class="result-card-head"><span class="card-num">05</span>Your 8 Value Axes<span class="head-spacer"></span>
+                    <button class="axis-info-btn" id="btn-axis-info" title="About the 8 axes">What are the 8
+                        axes?</button>
+                </div>
+                <div class="dna-desc" id="dna-desc"></div>
+                <div class="weight-bars axes-merged" id="weight-bars"></div>
+            </div>
+            <!-- 06 Compat -->
+            <div class="result-card fade-in" id="card-compat" style="animation-delay:0.15s">
+                <div class="result-card-head"><span class="card-num">06</span>Great Roommate Types</div>
+                <div id="compare-block-slot"></div>
+                <div class="compat-section" id="compat-section"></div>
+            </div>
+            <!-- Free campaign banner -->
+            <div class="result-card fade-in" id="free-campaign"
+                style="animation-delay:0.21s;text-align:center;padding:20px;background:linear-gradient(135deg,#6bcb7718,#4d96ff18);border:1.5px solid #6bcb7744;">
+                <div style="font-family:var(--font-disp);font-weight:700;font-size:16px;margin-bottom:6px;">Feedback
+                    Campaign Now On!</div>
+                <div style="font-size:12px;color:var(--muted);margin-bottom:14px;">Answer 2 quick questions by end of
+                    June for a FREE detailed report</div>
+                <button class="btn-primary" id="btn-free-report"
+                    style="font-size:15px;padding:14px 40px;background:linear-gradient(135deg,#6bcb77,#4d96ff);box-shadow:0 8px 32px #6bcb7744;">Take
+                    the survey &amp;<br>Get Free Report</button>
+            </div>
+            <!-- Gate card -->
+            <div class="result-card fade-in gate-card" id="gate-card" style="animation-delay:0.21s;display:none;">
+                <div class="gate-title">Unlock the Full Report</div>
+                <div class="gate-items">
+                    <div class="gate-item">✦ Deep dives into your Top 4 values</div>
+                    <div class="gate-item">✦ Future scenarios with loved ones</div>
+                    <div class="gate-item">✦ A letter from 10-years-future you</div>
+                    <div class="gate-item">✦ What your hesitation reveals</div>
+                </div>
+                <button class="btn-primary btn-pay" id="btn-pay">Get Detailed Report　¥300</button>
+                <div class="promo-wrap">
+                    <button class="promo-toggle" id="promo-toggle">Got a promo code?</button>
+                    <div class="promo-input-wrap" id="promo-input-wrap" style="display:none">
+                        <input class="promo-input" id="promo-input" type="text" placeholder="Enter code"
+                            autocomplete="off" spellcheck="false">
+                        <button class="promo-apply-btn" id="promo-apply">Apply</button>
+                    </div>
+                    <div class="promo-error" id="promo-error" style="display:none">Invalid code</div>
+                </div>
+            </div>
+            <!-- Report loading -->
+            <div class="result-card report-loading-card" id="report-loading" style="display:none">
+                <div class="report-loading-inner">
+                    <div class="report-loading-dots"><span></span><span></span><span></span></div>
+                    <div class="report-loading-text">AI is analyzing your answers...</div>
+                    <div class="report-loading-sub">Just a moment (10–20 seconds)</div>
+                </div>
+            </div>
+            <!-- Locked zone -->
+            <div class="result-card locked-zone" id="locked-zone">
+                <div class="locked-head">Detailed Report</div>
+                <div class="locked-placeholder">
+                    <div class="locked-line" style="width:82%"></div>
+                    <div class="locked-line" style="width:67%"></div>
+                    <div class="locked-line" style="width:91%"></div>
+                    <div class="locked-line" style="width:74%"></div>
+                    <div class="locked-line" style="width:58%"></div>
+                    <div class="locked-line" style="width:85%"></div>
+                </div>
+                <div class="locked-overlay"></div>
+            </div>
+            <!-- Restore code -->
+            <div class="result-card fade-in" style="animation-delay:0.22s" id="code-card-wrap">
+                <div class="result-card-head"><span class="card-num">07</span>Your Result Code</div>
+                <div class="code-card">
+                    <div class="code-display" id="code-display" title="Tap to copy"></div>
+                    <div class="code-hint">Save this code to restore your results anytime</div>
+                </div>
+            </div>
+            <!-- Share -->
+            <div class="result-card fade-in" style="animation-delay:0.28s">
+                <div class="share-section">
+                    <button class="btn-share compare" id="btn-start-own"
+                        style="display:none;background:linear-gradient(135deg,var(--c3),var(--c4))">Take the quiz
+                        yourself →</button>
+                    <button class="btn-share primary" id="btn-share">Share your result</button>
+                    <button class="btn-share image" id="btn-share-image">Save result image</button>
+                    <div class="share-fallback" id="share-fallback" hidden>
+                        <button class="share-mini x" data-target="x" aria-label="Share on X">𝕏</button>
+                        <button class="share-mini line" data-target="line" aria-label="Share via LINE">LINE</button>
+                        <button class="share-mini copy" data-target="copy" aria-label="Copy link">Copy</button>
+                    </div>
+                    <div id="share-hint"
+                        style="text-align:center;font-size:11px;color:var(--dim);line-height:1.7;margin-top:4px;">
+                        The shared link includes your full results
+                    </div>
+                    <button class="btn-retry" id="btn-retry">Take the quiz again</button>
+                </div>
+            </div>
+        </div>
+        <footer class="site-footer">
+            <p>© 2026 Sumitype</p>
+            <a href="/tokushoho.html" class="footer-link">Legal Notice</a>
+            <a href="/privacy.html" class="footer-link">Privacy Policy</a>
+            <a href="/terms.html" class="footer-link">Terms of Service</a>
+            <a href="/contact.html" class="footer-link">Contact</a>
+        </footer>
+    </div>
+
+    <!-- Phase break overlay -->
+    <div class="break-overlay" id="break-overlay">
+        <div class="break-box">
+            <div class="break-phase" id="break-phase"></div>
+            <div class="break-title" id="break-title"></div>
+            <div class="break-msg" id="break-msg"></div>
+            <div class="break-ring">
+                <svg class="break-svg" viewBox="0 0 44 44">
+                    <circle class="break-track" cx="22" cy="22" r="18" />
+                    <circle class="break-prog" id="break-prog" cx="22" cy="22" r="18" />
+                </svg>
+                <div class="break-num" id="break-num">10</div>
+            </div>
+            <button class="btn-primary break-skip-btn" id="break-skip">Next Phase →</button>
+        </div>
+    </div>
+
+    <!-- Axis info modal -->
+    <div class="restore-overlay" id="axis-overlay">
+        <div class="axis-modal">
+            <div class="axis-modal-head">
+                <span>The 8 Value Axes</span>
+                <button class="axis-close" id="axis-close">✕</button>
+            </div>
+            <div class="axis-modal-body">
+                <div class="axis-item">
+                    <div class="axis-icon"><i class="ax-ico ax-nature" style="width:22px;height:22px;margin:0"></i></div>
+                    <div>
+                        <div class="axis-name">Nature Resonance</div>
+                        <div class="axis-desc">You recharge through nature, seasons, and scenery. Birdsong in the
+                            morning, changing leaves, wide-open green spaces — these are what make you feel “I’m glad I
+                            live here.”</div>
+                    </div>
+                </div>
+                <div class="axis-item">
+                    <div class="axis-icon"><i class="ax-ico ax-urban" style="width:22px;height:22px;margin:0"></i></div>
+                    <div>
+                        <div class="axis-name">Urban Resonance</div>
+                        <div class="axis-desc">You thrive on city diversity, stimulation, and infrastructure. Lots of
+                            choices feel like freedom, and crowds give you energy. You’re at your best when surrounded
+                            by city buzz.</div>
+                    </div>
+                </div>
+                <div class="axis-item">
+                    <div class="axis-icon"><i class="ax-ico ax-roots" style="width:22px;height:22px;margin:0"></i></div>
+                    <div>
+                        <div class="axis-name">Rootedness</div>
+                        <div class="axis-desc">You want to grow deep attachments to one place. Favorite local spots,
+                            familiar neighbors, well-worn paths — these build the feeling of “this is my home.”</div>
+                    </div>
+                </div>
+                <div class="axis-item">
+                    <div class="axis-icon"><i class="ax-ico ax-quiet" style="width:22px;height:22px;margin:0"></i></div>
+                    <div>
+                        <div class="axis-name">Quiet Recharge</div>
+                        <div class="axis-desc">Silence, space, and alone time are how you recover. Noisy environments
+                            drain you; quiet personal time is your power source.</div>
+                    </div>
+                </div>
+                <div class="axis-item">
+                    <div class="axis-icon"><i class="ax-ico ax-social" style="width:22px;height:22px;margin:0"></i></div>
+                    <div>
+                        <div class="axis-name">Community Love</div>
+                        <div class="axis-desc">You put relationships and local community at the center of life. Feeling
+                            connected to people gives you security and a sense of belonging.</div>
+                    </div>
+                </div>
+                <div class="axis-item">
+                    <div class="axis-icon"><i class="ax-ico ax-future" style="width:22px;height:22px;margin:0"></i></div>
+                    <div>
+                        <div class="axis-name">Future-Oriented</div>
+                        <div class="axis-desc">You naturally consider partners, kids, and later life when making choices
+                            today. You think about how your current decisions will shape your future self and loved
+                            ones.</div>
+                    </div>
+                </div>
+                <div class="axis-item">
+                    <div class="axis-icon"><i class="ax-ico ax-stable" style="width:22px;height:22px;margin:0"></i></div>
+                    <div>
+                        <div class="axis-name">Stability Base</div>
+                        <div class="axis-desc">Predictability, continuity, and peace of mind are your foundation. You
+                            shine when infrastructure is solid and daily rhythms are reliable.</div>
+                    </div>
+                </div>
+                <div class="axis-item">
+                    <div class="axis-icon"><i class="ax-ico ax-fluid" style="width:22px;height:22px;margin:0"></i></div>
+                    <div>
+                        <div class="axis-name">Exploratory Flow</div>
+                        <div class="axis-desc">You get excited by change, movement, and new environments. There’s always
+                            a “next place” calling you. Staying in one spot too long starts to feel limiting.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Restore modal -->
+    <div class="restore-overlay" id="restore-overlay">
+        <div class="restore-box">
+            <div class="restore-title">Restore Result</div>
+            <div class="restore-sub">Enter your previous result code</div>
+            <input class="restore-input" id="restore-input" type="text" maxlength="12" placeholder="e.g. NE7K"
+                autocomplete="off" spellcheck="false">
+            <div class="restore-error" id="restore-error">Code not found</div>
+            <div class="restore-actions">
+                <button class="restore-btn secondary" id="restore-cancel">Cancel</button>
+                <button class="restore-btn primary" id="restore-go">Restore</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Survey modal -->
+    <div class="restore-overlay" id="survey-overlay">
+        <div class="restore-box survey-box">
+            <div class="restore-title">📋 Quick Survey</div>
+            <div class="restore-sub">Just 2 questions for a free detailed report.</div>
+            <div class="survey-q">
+                <div class="survey-q-label">Q1. How did you find this site?</div>
+                <div class="survey-options" data-survey-key="source">
+                    <button class="survey-opt" data-value="x">X (Twitter)</button>
+                    <button class="survey-opt" data-value="instagram">Instagram</button>
+                    <button class="survey-opt" data-value="tiktok">TikTok</button>
+                    <button class="survey-opt" data-value="search">Google Search</button>
+                    <button class="survey-opt" data-value="friend">Friend / Word of mouth</button>
+                    <button class="survey-opt" data-value="other">Other</button>
+                </div>
+            </div>
+            <div class="survey-q">
+                <div class="survey-q-label">Q2. Would you pay $3.80 for the full report?</div>
+                <div class="survey-options" data-survey-key="willingness">
+                    <button class="survey-opt" data-value="yes">Yes, I’d pay</button>
+                    <button class="survey-opt" data-value="maybe">Depends on the content</button>
+                    <button class="survey-opt" data-value="no">Only if it’s free</button>
+                </div>
+            </div>
+            <div class="restore-actions">
+                <button class="restore-btn primary" id="survey-submit" disabled>View Report →</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Email modal -->
+    <div class="restore-overlay" id="email-overlay">
+        <div class="restore-box">
+            <div class="restore-title">Get Report by Email</div>
+            <div class="restore-sub">AI is creating a personalized report for you.<br>You’ll receive a link in your
+                inbox shortly.</div>
+            <input class="restore-input" id="email-input" type="email" placeholder="Your email address"
+                autocomplete="email">
+            <label class="optin-label" id="optin-label">
+                <input type="checkbox" id="optin-check">
+                <span>I’d like updates and new feature announcements</span>
+            </label>
+            <div class="restore-actions">
+                <button class="restore-btn secondary" id="email-skip">Skip & view on screen</button>
+                <button class="restore-btn primary" id="email-send">Send via Email</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Email done -->
+    <div class="restore-overlay" id="email-done-overlay">
+        <div class="restore-box" style="text-align:center;">
+            <div style="font-size:48px;margin-bottom:16px;">✉️</div>
+            <div class="restore-title">Report is being prepared</div>
+            <div class="restore-sub">You’ll receive it in a few minutes.<br>Feel free to close this page.</div>
+            <div class="restore-actions" style="justify-content:center;">
+                <button class="restore-btn primary" id="email-done-close">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="toast" id="toast"></div>
+
+    <script type="module" src="main.js"></script>
+</body>
+
+</html>

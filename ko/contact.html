@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>문의 ─ 수미 타입 진단</title>
+    <meta name="robots" content="noindex">
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🗾</text></svg>">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #f5f4f0;
+            --surface: #ffffff;
+            --border: #e0dfe8;
+            --text: #1a1a2e;
+            --muted: #8888aa;
+        }
+
+        [data-theme="dark"] {
+            --bg: #0e0e12;
+            --surface: #16161e;
+            --border: #2a2a36;
+            --text: #f0eff8;
+            --muted: #6e6e88;
+        }
+
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: 'Noto Sans KR', sans-serif;
+            min-height: 100vh;
+            line-height: 1.8;
+        }
+
+        .container {
+            max-width: 640px;
+            margin: 0 auto;
+            padding: 48px 24px 80px;
+        }
+
+        h1 {
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .back {
+            display: inline-block;
+            margin-bottom: 24px;
+            color: var(--muted);
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .back:hover {
+            color: var(--text);
+        }
+
+        .desc {
+            font-size: 14px;
+            margin-bottom: 24px;
+        }
+
+        .note {
+            font-size: 12px;
+            color: var(--muted);
+            margin-bottom: 24px;
+            line-height: 1.8;
+        }
+
+        label {
+            display: block;
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 4px;
+            color: var(--muted);
+        }
+
+        label .required {
+            color: #e05555;
+            margin-left: 4px;
+            font-size: 11px;
+        }
+
+        input,
+        select,
+        textarea {
+            width: 100%;
+            padding: 10px 14px;
+            font-size: 14px;
+            font-family: 'Noto Sans KR', sans-serif;
+            background: var(--surface);
+            color: var(--text);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            margin-bottom: 16px;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            border-color: var(--muted);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .submit-btn {
+            display: inline-block;
+            padding: 12px 32px;
+            background: var(--text);
+            color: var(--bg);
+            border: none;
+            font-size: 14px;
+            font-weight: 700;
+            font-family: 'Noto Sans KR', sans-serif;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: opacity 0.2s;
+        }
+
+        .submit-btn:hover {
+            opacity: 0.8;
+        }
+
+        .submit-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .feedback {
+            margin-top: 16px;
+            padding: 12px 16px;
+            border-radius: 6px;
+            font-size: 13px;
+            display: none;
+        }
+
+        .feedback.success {
+            display: block;
+            background: #e8f5e9;
+            color: #2e7d32;
+        }
+
+        .feedback.error {
+            display: block;
+            background: #fbe9e7;
+            color: #c62828;
+        }
+
+        [data-theme="dark"] .feedback.success {
+            background: #1b3a1b;
+            color: #81c784;
+        }
+
+        [data-theme="dark"] .feedback.error {
+            background: #3a1b1b;
+            color: #e57373;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <a class="back" href="../">← 수미 타입 진단으로 돌아가기</a>
+        <h1>문의</h1>
+        <p class="desc">질문·요청이 있으시면 아래 양식을 통해 언제든지 문의해 주십시오.</p>
+        <p class="note">※ 보통 2-3영업일 이내에 이메일로 답변드립니다.</p>
+
+        <form id="contactForm">
+            <label for="name">이름（임의）</label>
+            <input type="text" id="name" name="name" placeholder="김철수">
+
+            <label for="email">이메일 주소<span class="required">필수</span></label>
+            <input type="email" id="email" name="email" required placeholder="example@email.com">
+
+            <label for="category">문의 종류<span class="required">필수</span></label>
+            <select id="category" name="category" required>
+                <option value="" disabled selected>선택해 주십시오</option>
+                <option value="일반적인 문의">일반적인 문의</option>
+                <option value="결제 관련">결제 관련</option>
+                <option value="리포트 관련">리포트 관련</option>
+                <option value="기타">기타</option>
+            </select>
+
+            <label for="message">문의 내용<span class="required">필수</span></label>
+            <textarea id="message" name="message" required placeholder="문의 내용을 기입해 주십시오"></textarea>
+
+            <button type="submit" class="submit-btn" id="submitBtn">전송하기</button>
+            <div id="feedback" class="feedback"></div>
+        </form>
+    </div>
+
+    <script>
+        const form = document.getElementById('contactForm');
+        const feedback = document.getElementById('feedback');
+        const submitBtn = document.getElementById('submitBtn');
+
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            feedback.className = 'feedback';
+            feedback.style.display = 'none';
+            submitBtn.disabled = true;
+            submitBtn.textContent = '전송 중...';
+
+            const body = {
+                name: document.getElementById('name').value.trim(),
+                email: document.getElementById('email').value.trim(),
+                category: document.getElementById('category').value,
+                message: document.getElementById('message').value.trim(),
+            };
+
+            try {
+                const res = await fetch('https://api.sumitype.com/contact', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(body),
+                });
+
+                if (!res.ok) throw new Error('전송에 실패했습니다');
+
+                feedback.textContent = '문의를 접수했습니다. 답변까지 잠시 기다려 주십시오.';
+                feedback.className = 'feedback success';
+                form.reset();
+            } catch (err) {
+                feedback.textContent = '전송에 실패했습니다. 시간을 두고 다시 시도하시거나 hello@sumitype.com 으로 직접 연락해 주십시오.';
+                feedback.className = 'feedback error';
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.textContent = '전송하기';
+            }
+        });
+    </script>
+</body>
+
+</html>

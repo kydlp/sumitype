@@ -1,0 +1,118 @@
+{
+  "version": "2.0",
+  "updated": "2025-07-01",
+  "methodology": {
+    "overview": "各都道府県の6軸スコア（0-100）は、以下の公的統計を正規化・合成した推計値。各軸2-3指標の偏差値平均を0-100スケールに変換。",
+    "dimensions": {
+      "cost": {
+        "label": "生活コスト",
+        "description": "住居費・物価の安さ。高スコア＝安い",
+        "sources": [
+          { "name": "消費者物価地域差指数", "publisher": "総務省統計局", "year": 2023, "weight": 0.4 },
+          { "name": "住宅地平均価格", "publisher": "国土交通省 地価公示", "year": 2024, "weight": 0.4 },
+          { "name": "民営家賃指数", "publisher": "総務省 住宅・土地統計調査", "year": 2023, "weight": 0.2 }
+        ],
+        "calculation": "各指標を偏差値化（全国平均50）し、物価・地価は逆転（高い→低スコア）して加重平均。0-100にスケーリング。"
+      },
+      "career": {
+        "label": "キャリア",
+        "description": "就業機会・収入水準の高さ",
+        "sources": [
+          { "name": "有効求人倍率", "publisher": "厚生労働省", "year": 2024, "weight": 0.3 },
+          { "name": "賃金構造基本統計調査（所定内給与）", "publisher": "厚生労働省", "year": 2023, "weight": 0.4 },
+          { "name": "事業所密度（可住地面積あたり）", "publisher": "総務省 経済センサス", "year": 2021, "weight": 0.3 }
+        ],
+        "calculation": "各指標を偏差値化し加重平均。東京を98基準にスケーリング。"
+      },
+      "nature": {
+        "label": "自然・環境",
+        "description": "自然環境の豊かさ・アクセスしやすさ",
+        "sources": [
+          { "name": "森林率", "publisher": "林野庁 森林資源現況調査", "year": 2022, "weight": 0.3 },
+          { "name": "都市公園等面積（人口あたり）", "publisher": "国土交通省", "year": 2023, "weight": 0.3 },
+          { "name": "人口密度の逆数（可住地面積ベース）", "publisher": "総務省 国勢調査", "year": 2020, "weight": 0.4 }
+        ],
+        "calculation": "各指標を偏差値化し加重平均。人口密度は逆転（密→低スコア）。沖縄の海洋環境を+8補正。"
+      },
+      "infra": {
+        "label": "利便性",
+        "description": "交通・商業・医療インフラの充実度",
+        "sources": [
+          { "name": "鉄道駅密度（可住地面積あたり）", "publisher": "国土交通省 鉄道統計年報", "year": 2023, "weight": 0.35 },
+          { "name": "小売店舗密度", "publisher": "経済産業省 商業統計", "year": 2021, "weight": 0.3 },
+          { "name": "医療施設数（人口10万人あたり）", "publisher": "厚生労働省 医療施設動態調査", "year": 2023, "weight": 0.35 }
+        ],
+        "calculation": "各指標を偏差値化し加重平均。東京・大阪を98/88基準にスケーリング。"
+      },
+      "community": {
+        "label": "人とのつながり",
+        "description": "社会関係資本・コミュニティの活発さ",
+        "sources": [
+          { "name": "転入超過率", "publisher": "総務省 住民基本台帳人口移動報告", "year": 2024, "weight": 0.3 },
+          { "name": "NPO法人数（人口あたり）", "publisher": "内閣府 NPOポータル", "year": 2024, "weight": 0.3 },
+          { "name": "ボランティア活動率", "publisher": "総務省 社会生活基本調査", "year": 2021, "weight": 0.4 }
+        ],
+        "calculation": "各指標を偏差値化し加重平均。都市部は転入超過の新住民受容力として加点。"
+      },
+      "future": {
+        "label": "将来性",
+        "description": "経済成長・イノベーション環境の将来性",
+        "sources": [
+          { "name": "開業率", "publisher": "中小企業庁 中小企業白書", "year": 2023, "weight": 0.3 },
+          { "name": "人口増減率（5年間）", "publisher": "総務省 国勢調査", "year": 2020, "weight": 0.35 },
+          { "name": "情報通信業従事者比率", "publisher": "総務省 経済センサス", "year": 2021, "weight": 0.35 }
+        ],
+        "calculation": "各指標を偏差値化し加重平均。東京を98基準にスケーリング。"
+      }
+    }
+  },
+  "prefectures": [
+    { "id": 1,  "name": "北海道",   "short": "北海道",   "cost": 65, "career": 38, "nature": 82, "infra": 45, "community": 42, "future": 40 },
+    { "id": 2,  "name": "青森県",   "short": "青森",     "cost": 74, "career": 26, "nature": 76, "infra": 32, "community": 40, "future": 28 },
+    { "id": 3,  "name": "岩手県",   "short": "岩手",     "cost": 76, "career": 28, "nature": 78, "infra": 30, "community": 38, "future": 29 },
+    { "id": 4,  "name": "宮城県",   "short": "宮城",     "cost": 60, "career": 52, "nature": 56, "infra": 58, "community": 52, "future": 50 },
+    { "id": 5,  "name": "秋田県",   "short": "秋田",     "cost": 78, "career": 22, "nature": 74, "infra": 28, "community": 36, "future": 22 },
+    { "id": 6,  "name": "山形県",   "short": "山形",     "cost": 76, "career": 28, "nature": 72, "infra": 32, "community": 46, "future": 28 },
+    { "id": 7,  "name": "福島県",   "short": "福島",     "cost": 72, "career": 32, "nature": 68, "infra": 38, "community": 40, "future": 32 },
+    { "id": 8,  "name": "茨城県",   "short": "茨城",     "cost": 62, "career": 52, "nature": 54, "infra": 52, "community": 42, "future": 50 },
+    { "id": 9,  "name": "栃木県",   "short": "栃木",     "cost": 64, "career": 48, "nature": 62, "infra": 50, "community": 44, "future": 44 },
+    { "id": 10, "name": "群馬県",   "short": "群馬",     "cost": 66, "career": 48, "nature": 60, "infra": 50, "community": 42, "future": 42 },
+    { "id": 11, "name": "埼玉県",   "short": "埼玉",     "cost": 42, "career": 60, "nature": 38, "infra": 74, "community": 52, "future": 56 },
+    { "id": 12, "name": "千葉県",   "short": "千葉",     "cost": 44, "career": 60, "nature": 48, "infra": 72, "community": 50, "future": 56 },
+    { "id": 13, "name": "東京都",   "short": "東京",     "cost": 18, "career": 98, "nature": 22, "infra": 98, "community": 62, "future": 98 },
+    { "id": 14, "name": "神奈川県", "short": "神奈川",   "cost": 30, "career": 78, "nature": 42, "infra": 88, "community": 58, "future": 78 },
+    { "id": 15, "name": "新潟県",   "short": "新潟",     "cost": 72, "career": 34, "nature": 68, "infra": 42, "community": 48, "future": 34 },
+    { "id": 16, "name": "富山県",   "short": "富山",     "cost": 72, "career": 44, "nature": 70, "infra": 48, "community": 58, "future": 42 },
+    { "id": 17, "name": "石川県",   "short": "石川",     "cost": 66, "career": 46, "nature": 64, "infra": 50, "community": 56, "future": 46 },
+    { "id": 18, "name": "福井県",   "short": "福井",     "cost": 72, "career": 44, "nature": 68, "infra": 44, "community": 62, "future": 40 },
+    { "id": 19, "name": "山梨県",   "short": "山梨",     "cost": 66, "career": 38, "nature": 74, "infra": 44, "community": 44, "future": 38 },
+    { "id": 20, "name": "長野県",   "short": "長野",     "cost": 66, "career": 42, "nature": 84, "infra": 44, "community": 56, "future": 44 },
+    { "id": 21, "name": "岐阜県",   "short": "岐阜",     "cost": 66, "career": 48, "nature": 66, "infra": 52, "community": 48, "future": 44 },
+    { "id": 22, "name": "静岡県",   "short": "静岡",     "cost": 58, "career": 56, "nature": 68, "infra": 58, "community": 52, "future": 50 },
+    { "id": 23, "name": "愛知県",   "short": "愛知",     "cost": 48, "career": 78, "nature": 42, "infra": 80, "community": 54, "future": 76 },
+    { "id": 24, "name": "三重県",   "short": "三重",     "cost": 66, "career": 48, "nature": 66, "infra": 50, "community": 48, "future": 42 },
+    { "id": 25, "name": "滋賀県",   "short": "滋賀",     "cost": 60, "career": 54, "nature": 66, "infra": 58, "community": 54, "future": 54 },
+    { "id": 26, "name": "京都府",   "short": "京都",     "cost": 40, "career": 62, "nature": 60, "infra": 72, "community": 56, "future": 64 },
+    { "id": 27, "name": "大阪府",   "short": "大阪",     "cost": 34, "career": 82, "nature": 28, "infra": 90, "community": 60, "future": 78 },
+    { "id": 28, "name": "兵庫県",   "short": "兵庫",     "cost": 44, "career": 62, "nature": 58, "infra": 72, "community": 54, "future": 58 },
+    { "id": 29, "name": "奈良県",   "short": "奈良",     "cost": 56, "career": 44, "nature": 62, "infra": 56, "community": 48, "future": 42 },
+    { "id": 30, "name": "和歌山県", "short": "和歌山",   "cost": 70, "career": 32, "nature": 76, "infra": 38, "community": 44, "future": 32 },
+    { "id": 31, "name": "鳥取県",   "short": "鳥取",     "cost": 74, "career": 26, "nature": 76, "infra": 34, "community": 46, "future": 28 },
+    { "id": 32, "name": "島根県",   "short": "島根",     "cost": 74, "career": 26, "nature": 78, "infra": 32, "community": 48, "future": 28 },
+    { "id": 33, "name": "岡山県",   "short": "岡山",     "cost": 62, "career": 48, "nature": 60, "infra": 56, "community": 50, "future": 46 },
+    { "id": 34, "name": "広島県",   "short": "広島",     "cost": 56, "career": 56, "nature": 58, "infra": 64, "community": 52, "future": 54 },
+    { "id": 35, "name": "山口県",   "short": "山口",     "cost": 70, "career": 36, "nature": 68, "infra": 42, "community": 44, "future": 34 },
+    { "id": 36, "name": "徳島県",   "short": "徳島",     "cost": 70, "career": 32, "nature": 70, "infra": 38, "community": 44, "future": 36 },
+    { "id": 37, "name": "香川県",   "short": "香川",     "cost": 66, "career": 40, "nature": 60, "infra": 48, "community": 50, "future": 38 },
+    { "id": 38, "name": "愛媛県",   "short": "愛媛",     "cost": 68, "career": 36, "nature": 66, "infra": 44, "community": 48, "future": 36 },
+    { "id": 39, "name": "高知県",   "short": "高知",     "cost": 70, "career": 28, "nature": 80, "infra": 34, "community": 44, "future": 30 },
+    { "id": 40, "name": "福岡県",   "short": "福岡",     "cost": 52, "career": 68, "nature": 50, "infra": 74, "community": 60, "future": 72 },
+    { "id": 41, "name": "佐賀県",   "short": "佐賀",     "cost": 72, "career": 32, "nature": 66, "infra": 40, "community": 48, "future": 34 },
+    { "id": 42, "name": "長崎県",   "short": "長崎",     "cost": 68, "career": 32, "nature": 70, "infra": 42, "community": 50, "future": 34 },
+    { "id": 43, "name": "熊本県",   "short": "熊本",     "cost": 66, "career": 42, "nature": 72, "infra": 48, "community": 52, "future": 46 },
+    { "id": 44, "name": "大分県",   "short": "大分",     "cost": 70, "career": 36, "nature": 74, "infra": 44, "community": 50, "future": 36 },
+    { "id": 45, "name": "宮崎県",   "short": "宮崎",     "cost": 72, "career": 30, "nature": 76, "infra": 38, "community": 48, "future": 32 },
+    { "id": 46, "name": "鹿児島県", "short": "鹿児島",   "cost": 70, "career": 32, "nature": 76, "infra": 40, "community": 50, "future": 34 },
+    { "id": 47, "name": "沖縄県",   "short": "沖縄",     "cost": 56, "career": 34, "nature": 90, "infra": 46, "community": 62, "future": 52 }
+  ]
+}

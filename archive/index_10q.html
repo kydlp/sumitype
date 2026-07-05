@@ -1,0 +1,3313 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>すみタイプ診断 ─ あなたにぴったりの都道府県がわかる</title>
+  <meta name="description" content="10問の質問に答えるだけ。あなたの「住み方の本音」から、ぴったりの都道府県とすみタイプがわかる無料診断。">
+  <link rel="canonical" href="https://sumitype.com/">
+
+  <!-- OGP -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://sumitype.com/">
+  <meta property="og:title" content="すみタイプ診断 ─ あなたにぴったりの都道府県は？">
+  <meta property="og:description" content="10問答えるだけ。住み方の本音から、ぴったりの都道府県と8つのすみタイプがわかる。">
+  <meta property="og:image" content="https://sumitype.com/ogp.png">
+  <meta property="og:site_name" content="すみタイプ診断">
+  <meta property="og:locale" content="ja_JP">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="すみタイプ診断 ─ あなたにぴったりの都道府県は？">
+  <meta name="twitter:description" content="10問答えるだけ。住み方の本音から、ぴったりの都道府県と8つのすみタイプがわかる。">
+  <meta name="twitter:image" content="https://sumitype.com/ogp.png">
+
+  <!-- Favicon -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🗾</text></svg>">
+  <link rel="apple-touch-icon" href="https://sumitype.com/apple-touch-icon.png">
+
+  <!-- Theme color for mobile browsers -->
+  <meta name="theme-color" content="#f5f4f0" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0e0e12" media="(prefers-color-scheme: dark)">
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@400;700;900&display=swap"
+    rel="stylesheet">
+  <!-- Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "すみタイプ診断",
+    "url": "https://sumitype.com",
+    "description": "10問の質問に答えるだけ。あなたの「住み方の本音」から、ぴったりの都道府県とすみタイプがわかる無料診断。",
+    "applicationCategory": "LifestyleApplication",
+    "operatingSystem": "Web",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "JPY"
+    },
+    "inLanguage": "ja"
+  }
+  </script>
+
+  <style>
+    :root {
+      /* ── Light mode (default) ── */
+      --bg: #f5f4f0;
+      --surface: #ffffff;
+      --border: #e0dfe8;
+      --text: #1a1a2e;
+      --muted: #8888aa;
+      --dim: #c4c4d4;
+      --option-hover-bg: #f0effe;
+      --row-hover-bg: #00000006;
+      --accordion-hover-bg: #00000004;
+      --paywall-bg: linear-gradient(180deg, #ffffff 0%, #f5f4f8 100%);
+      --paywall-cta-bg: #f8f7fc;
+      --result-desc-color: #44445a;
+      --sub-text-color: #66667a;
+      --source-note-color: #888899;
+
+      --c1: #ff6b6b;
+      /* red */
+      --c2: #ffd93d;
+      /* yellow */
+      --c3: #6bcb77;
+      /* green */
+      --c4: #4d96ff;
+      /* blue */
+      --c5: #ff6bbd;
+      /* pink */
+      --c6: #a06bff;
+      /* purple */
+      --c7: #ff9f43;
+      /* orange */
+      --c8: #48dbfb;
+      /* cyan */
+
+      --radius: 16px;
+      --font-disp: 'Dela Gothic One', sans-serif;
+      --font-body: 'Zen Kaku Gothic New', sans-serif;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0e0e12;
+      --surface: #16161e;
+      --border: #2a2a36;
+      --text: #f0eff8;
+      --muted: #6e6e88;
+      --dim: #3a3a50;
+      --option-hover-bg: #1e1e10;
+      --row-hover-bg: #ffffff08;
+      --accordion-hover-bg: #ffffff06;
+      --paywall-bg: linear-gradient(180deg, #16161e 0%, #1a1a24 100%);
+      --paywall-cta-bg: #16161e;
+      --result-desc-color: #cccce0;
+      --sub-text-color: #9898be;
+      --source-note-color: #555577;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-body);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* noise texture overlay */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+      opacity: 0.5;
+    }
+
+    .screen {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ── SCREENS ── */
+    #screen-top,
+    #screen-quiz,
+    #screen-result,
+    #screen-compat {
+      display: none;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    #screen-top.active,
+    #screen-quiz.active,
+    #screen-result.active,
+    #screen-compat.active {
+      display: flex;
+      flex-direction: column;
+      opacity: 1;
+    }
+
+    /* ══════════════ TOP SCREEN ══════════════ */
+    #screen-top {
+      min-height: 100vh;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 20px;
+      text-align: center;
+    }
+
+    .top-eyebrow {
+      font-size: 11px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 20px;
+    }
+
+    .top-title {
+      font-family: var(--font-disp);
+      font-size: clamp(44px, 12vw, 88px);
+      line-height: 1.05;
+      padding-right: 0.15em;
+      background: linear-gradient(135deg, #ff6b6b 0%, #ffd93d 30%, #6bcb77 60%, #4d96ff 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 16px;
+    }
+
+    .top-sub {
+      font-size: 15px;
+      color: var(--muted);
+      line-height: 1.7;
+      margin-bottom: 48px;
+      max-width: 320px;
+    }
+
+    .top-types {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+      margin-bottom: 48px;
+      max-width: 360px;
+    }
+
+    .top-type-chip {
+      padding: 5px 12px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 700;
+      opacity: 0.8;
+    }
+
+    .btn-start {
+      font-family: var(--font-disp);
+      font-size: 18px;
+      padding: 18px 56px;
+      background: linear-gradient(135deg, #ff6b6b, #ffd93d);
+      border: none;
+      border-radius: 50px;
+      color: #1a1a00;
+      cursor: pointer;
+      box-shadow: 0 8px 32px #ff6b6b44;
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+
+    .btn-start:hover {
+      transform: scale(1.04);
+      box-shadow: 0 12px 40px #ff6b6b66;
+    }
+
+    .top-note {
+      font-size: 11px;
+      color: var(--dim);
+      margin-top: 20px;
+    }
+
+    /* ══════════════ QUIZ SCREEN ══════════════ */
+    #screen-quiz {
+      min-height: 100vh;
+      padding: 32px 20px 48px;
+      max-width: 520px;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    .quiz-progress-wrap {
+      margin-bottom: 32px;
+    }
+
+    .quiz-progress-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      color: var(--muted);
+      margin-bottom: 8px;
+      letter-spacing: 1px;
+    }
+
+    .quiz-progress-track {
+      height: 4px;
+      background: var(--border);
+      border-radius: 2px;
+      overflow: hidden;
+    }
+
+    .quiz-progress-bar {
+      height: 100%;
+      background: linear-gradient(90deg, #ff6b6b, #ffd93d);
+      border-radius: 2px;
+      transition: width 0.4s ease;
+    }
+
+    .quiz-q-num {
+      font-family: var(--font-disp);
+      font-size: 48px;
+      color: var(--dim);
+      line-height: 1;
+      margin-bottom: 12px;
+    }
+
+    .quiz-question {
+      font-size: 22px;
+      font-weight: 900;
+      line-height: 1.4;
+      margin-bottom: 32px;
+      min-height: 64px;
+    }
+
+    .quiz-options {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .btn-option {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 16px 20px;
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      color: var(--text);
+      font-family: var(--font-body);
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.15s;
+    }
+
+    .btn-option:hover {
+      border-color: #ffd93d;
+      background: var(--option-hover-bg);
+      transform: translateX(4px);
+    }
+
+    .btn-option.selected {
+      border-color: #ffd93d;
+      background: var(--option-hover-bg);
+    }
+
+    .btn-option .opt-icon {
+      font-size: 22px;
+      flex-shrink: 0;
+    }
+
+    .btn-option .opt-text {
+      line-height: 1.4;
+    }
+
+    .quiz-anim-enter {
+      animation: slideIn 0.25s ease;
+    }
+
+    @keyframes slideIn {
+      from {
+        opacity: 0;
+        transform: translateX(20px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    /* ══════════════ RESULT SCREEN ══════════════ */
+    #screen-result {
+      min-height: 100vh;
+      padding: 0 0 80px;
+      align-items: center;
+    }
+
+    .result-hero {
+      width: 100%;
+      padding: 56px 24px 40px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .result-hero-bg {
+      position: absolute;
+      inset: 0;
+      opacity: 0.12;
+      background: radial-gradient(circle at 50% 50%, var(--type-color, #ffd93d) 0%, transparent 70%);
+    }
+
+    .result-badge {
+      display: inline-block;
+      font-size: 11px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    .result-emoji {
+      font-size: 72px;
+      margin-bottom: 12px;
+      line-height: 1;
+    }
+
+    .result-type-name {
+      font-family: var(--font-disp);
+      font-size: clamp(28px, 8vw, 52px);
+      color: var(--type-color, #ffd93d);
+      line-height: 1;
+      margin-bottom: 10px;
+    }
+
+    .result-catch {
+      font-size: 14px;
+      color: var(--muted);
+      max-width: 320px;
+      margin: 0 auto 24px;
+      line-height: 1.6;
+    }
+
+    .result-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      justify-content: center;
+      margin-bottom: 0;
+    }
+
+    .result-tag {
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 11px;
+      font-weight: 700;
+      background: var(--type-color, #ffd93d);
+      color: #1a1a00;
+      opacity: 0.85;
+    }
+
+    /* Cards */
+    .result-cards {
+      width: 100%;
+      max-width: 520px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .result-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      margin-bottom: 14px;
+      overflow: hidden;
+    }
+
+    .result-card-head {
+      padding: 14px 18px 10px;
+      border-bottom: 1px solid var(--border);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+
+    /* Personality detail */
+    .result-desc {
+      padding: 16px 18px;
+      font-size: 14px;
+      line-height: 1.8;
+      color: var(--result-desc-color);
+    }
+
+    /* Weight bars */
+    .weight-bars {
+      padding: 12px 18px 16px;
+    }
+
+    .weight-row {
+      margin-bottom: 10px;
+    }
+
+    .weight-label-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 4px;
+    }
+
+    .weight-label {
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .weight-val {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--type-color, #ffd93d);
+    }
+
+    .weight-track {
+      height: 6px;
+      background: var(--border);
+      border-radius: 3px;
+      overflow: hidden;
+    }
+
+    .weight-fill {
+      height: 100%;
+      background: var(--type-color, #ffd93d);
+      border-radius: 3px;
+      transition: width 0.6s ease;
+    }
+
+    /* Prefecture ranking */
+    .pref-list {
+      padding: 4px 0 8px;
+    }
+
+    .pref-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 18px;
+      cursor: pointer;
+      transition: background 0.1s;
+    }
+
+    .pref-row:last-child {
+      border-bottom: none;
+    }
+
+    .pref-row:hover {
+      background: var(--row-hover-bg);
+    }
+
+    .pref-rank {
+      font-family: var(--font-disp);
+      font-size: 18px;
+      width: 28px;
+      text-align: center;
+      color: var(--dim);
+      flex-shrink: 0;
+    }
+
+    .pref-rank.gold {
+      color: #ffd93d;
+    }
+
+    .pref-rank.silver {
+      color: #b0bec5;
+    }
+
+    .pref-rank.bronze {
+      color: #cd7f32;
+    }
+
+    .pref-name {
+      font-size: 14px;
+      font-weight: 700;
+      flex: 1;
+    }
+
+    .pref-bar-wrap {
+      width: 80px;
+      height: 5px;
+      background: var(--border);
+      border-radius: 3px;
+      overflow: hidden;
+    }
+
+    .pref-bar {
+      height: 100%;
+      background: var(--type-color, #ffd93d);
+      border-radius: 3px;
+    }
+
+    .pref-score {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--type-color, #ffd93d);
+      width: 56px;
+      text-align: right;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 3px;
+    }
+
+    /* ── Prefecture comment dropdown ── */
+    .pref-detail {
+      overflow: hidden;
+      max-height: 0;
+      transition: max-height 0.3s ease;
+    }
+
+    .pref-detail.open {
+      max-height: 200px;
+    }
+
+    .pref-detail-inner {
+      padding: 12px 18px;
+      font-size: 12px;
+      color: var(--sub-text-color);
+      line-height: 1.7;
+      border-top: 1px solid var(--dim);
+    }
+
+    .pref-row-wrap {
+      border-bottom: 1px solid var(--dim);
+    }
+
+    .pref-row-wrap:last-child {
+      border-bottom: none;
+    }
+
+    .pref-chevron {
+      font-size: 10px;
+      color: var(--dim);
+      transition: transform 0.25s;
+      flex-shrink: 0;
+    }
+
+    .pref-row-wrap.open .pref-chevron {
+      transform: rotate(180deg);
+    }
+
+    /* ── Paywall lock ── */
+    .paywall-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 18px;
+      border-top: 1px solid var(--dim);
+      background: var(--paywall-bg);
+    }
+
+    .paywall-blur {
+      flex: 1;
+      filter: blur(5px);
+      opacity: 0.35;
+      font-size: 14px;
+      font-weight: 700;
+      user-select: none;
+    }
+
+    .paywall-badge {
+      font-size: 11px;
+      font-weight: 700;
+      color: #ffd93d;
+      background: #ffd93d22;
+      border: 1px solid #ffd93d55;
+      border-radius: 20px;
+      padding: 3px 10px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .paywall-cta {
+      border-top: 1px solid var(--border);
+      padding: 12px 18px;
+      text-align: center;
+      background: var(--paywall-cta-bg);
+    }
+
+    .btn-unlock {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 20px;
+      background: linear-gradient(135deg, #ffd93d, #ff9f43);
+      border: none;
+      border-radius: 20px;
+      font-family: var(--font-disp);
+      font-size: 13px;
+      color: #1a1a00;
+      cursor: pointer;
+      transition: transform 0.15s, opacity 0.15s;
+    }
+
+    .btn-unlock:hover {
+      transform: scale(1.03);
+      opacity: 0.9;
+    }
+
+    /* ── Custom accordion (replaces <details>) ── */
+    .accordion-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 18px;
+      background: none;
+      border: none;
+      color: var(--text);
+      font-family: var(--font-body);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: left;
+      transition: background 0.15s;
+    }
+
+    .accordion-btn:hover {
+      background: var(--accordion-hover-bg);
+    }
+
+    .accordion-icon {
+      font-size: 11px;
+      color: var(--muted);
+      transition: transform 0.25s;
+    }
+
+    .accordion-body {
+      overflow: hidden;
+      max-height: 0;
+      transition: max-height 0.35s ease;
+    }
+
+    .accordion-body.open {
+      max-height: 400px;
+    }
+
+    .accordion-body-inner {
+      padding: 0 18px 16px;
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.8;
+    }
+
+    .accordion-btn.open .accordion-icon {
+      transform: rotate(180deg);
+    }
+
+    .share-container {
+      margin-bottom: 12px;
+    }
+
+    .share-buttons {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .share-row-main {
+      display: flex;
+      gap: 10px;
+    }
+
+    .btn-share {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px;
+      border-radius: var(--radius);
+      border: none;
+      cursor: pointer;
+      font-family: var(--font-disp);
+      font-size: 14px;
+      color: #fff;
+      transition: transform 0.15s, opacity 0.15s;
+    }
+
+    .btn-share:hover {
+      transform: scale(1.02);
+      opacity: 0.9;
+    }
+
+    .btn-share.x {
+      background: #14171A;
+    }
+
+    .btn-share.line {
+      background: #06C755;
+    }
+
+    .btn-share-other {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px;
+      border-radius: var(--radius);
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      cursor: pointer;
+      font-family: var(--font-body);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+      transition: background 0.15s;
+    }
+
+    .btn-share-other:hover {
+      background: var(--option-hover-bg);
+    }
+
+    .share-icon {
+      width: 18px;
+      height: 18px;
+      fill: currentColor;
+    }
+
+    .btn-retry {
+      width: 100%;
+      padding: 12px 18px;
+      border-radius: var(--radius);
+      background: none;
+      border: 1.5px solid var(--border);
+      cursor: pointer;
+      font-family: var(--font-body);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--muted);
+      transition: border-color 0.15s, color 0.15s;
+    }
+
+    .btn-retry:hover {
+      border-color: var(--text);
+      color: var(--text);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 32px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--type-color, #ffd93d);
+      color: #1a1a00;
+      padding: 10px 24px;
+      border-radius: 50px;
+      font-weight: 700;
+      font-size: 13px;
+      opacity: 0;
+      transition: opacity 0.3s;
+      z-index: 100;
+      pointer-events: none;
+      white-space: nowrap;
+    }
+
+    .toast.show {
+      opacity: 1;
+    }
+
+    /* Animation */
+    .fade-in {
+      animation: fadeIn 0.5s ease;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(16px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* ── Back button ── */
+    .quiz-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 24px;
+    }
+
+    .btn-back {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      background: none;
+      border: 1.5px solid var(--border);
+      border-radius: 20px;
+      color: var(--muted);
+      font-family: var(--font-body);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .btn-back:hover {
+      border-color: var(--text);
+      color: var(--text);
+    }
+
+    .btn-back:disabled {
+      opacity: 0.2;
+      cursor: not-allowed;
+    }
+
+    /* ── Quiz layout: vertically fill space better ── */
+    #screen-quiz {
+      min-height: 100vh;
+      justify-content: flex-start;
+    }
+
+    .quiz-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding-bottom: 32px;
+    }
+
+    /* ── Dark mode toggle ── */
+    .theme-toggle {
+      position: fixed;
+      top: 16px;
+      right: 16px;
+      z-index: 999;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .toggle-switch {
+      position: relative;
+      width: 44px;
+      height: 24px;
+      cursor: pointer;
+    }
+
+    .toggle-switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+      position: absolute;
+    }
+
+    .toggle-track {
+      position: absolute;
+      inset: 0;
+      background: var(--border);
+      border-radius: 24px;
+      transition: background 0.25s;
+    }
+
+    .toggle-switch input:checked+.toggle-track {
+      background: #6e6e88;
+    }
+
+    .toggle-thumb {
+      line-height: 1;
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 18px;
+      height: 18px;
+      background: var(--surface);
+      border-radius: 50%;
+      transition: transform 0.25s, background 0.25s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
+    }
+
+    .toggle-switch input:checked~.toggle-thumb {
+      transform: translateX(20px);
+    }
+
+
+    /* ── Risk pip bars ── */
+    .pip-bar {
+      display: inline-flex;
+      gap: 2px;
+      align-items: center;
+    }
+
+    .pip {
+      width: 5px;
+      height: 12px;
+      border-radius: 2px;
+      background: var(--border);
+      transition: background 0.2s;
+    }
+
+    .pip.pip-on[data-lv="1"] {
+      background: #74b9ff;
+    }
+
+    .pip.pip-on[data-lv="2"] {
+      background: #55efc4;
+    }
+
+    .pip.pip-on[data-lv="3"] {
+      background: #fdcb6e;
+    }
+
+    .pip.pip-on[data-lv="4"] {
+      background: #e17055;
+    }
+
+    .pip.pip-on[data-lv="5"] {
+      background: #d63031;
+    }
+
+
+
+    .premium-btn-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: center;
+      padding: 4px 0 8px;
+    }
+
+    /* ══════════════ HAPPINESS / PREMIUM ══════════════ */
+    .btn-pref-collapse {
+      background: none; border: 1.5px solid var(--border);
+      border-radius: 20px; padding: 5px 16px;
+      font-size: 12px; font-weight: 700; color: var(--muted);
+      cursor: pointer; transition: all 0.15s;
+    }
+    .btn-pref-collapse:hover { border-color: var(--text); color: var(--text); }
+    .pref-rank-diff { font-size: 10px; font-weight: 700; margin-left: 2px; }
+    .pref-rank-diff.up   { color: #2a9440; }
+    .pref-rank-diff.down { color: #c0392b; }
+    .pref-rank-diff.same { color: var(--dim); }
+    [data-theme="dark"] .pref-rank-diff.up   { color: #3fb950; }
+    [data-theme="dark"] .pref-rank-diff.down { color: #f85149; }
+
+    .happiness-wrap {
+      padding: 14px 18px 16px;
+      border-top: 1px solid var(--border);
+    }
+
+    .happiness-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn-happiness {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding: 10px 18px;
+      background: linear-gradient(135deg, #ffecd2, #fcb69f);
+      border: none;
+      border-radius: 20px;
+      font-family: var(--font-body);
+      font-size: 13px;
+      font-weight: 700;
+      color: #6b2c00;
+      cursor: pointer;
+      transition: opacity 0.15s, transform 0.15s;
+      flex-shrink: 0;
+    }
+
+    [data-theme="dark"] .btn-happiness {
+      background: linear-gradient(135deg, #3d2200, #5c3100);
+      color: #ffd6a0;
+    }
+
+    .btn-happiness:hover { opacity: 0.88; transform: scale(1.02); }
+    .btn-happiness.is-active { background: linear-gradient(135deg, #fcb69f, #ff9a9e); }
+    .btn-happiness .lock-icon { font-size: 13px; }
+
+    .happiness-panel {
+      display: none;
+      margin-top: 14px;
+      padding: 14px 16px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+    }
+
+    .happiness-panel.is-open { display: block; }
+
+    .happiness-slider-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .happiness-slider-label {
+      font-size: 12px;
+      color: var(--muted);
+      white-space: nowrap;
+      font-weight: 700;
+    }
+
+    .happiness-slider { flex: 1; accent-color: #fcb69f; cursor: pointer; }
+
+    .happiness-slider-val {
+      font-size: 13px;
+      font-weight: 700;
+      color: #c0570a;
+      min-width: 36px;
+      text-align: right;
+    }
+
+    [data-theme="dark"] .happiness-slider-val { color: #ffd6a0; }
+
+    .happiness-source {
+      font-size: 11px;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    .happiness-source a { color: #c0570a; }
+    [data-theme="dark"] .happiness-source a { color: #ffd6a0; }
+
+    /* Lock tooltip */
+    .happiness-lock {
+      display: none;
+      margin-top: 10px;
+      padding: 10px 14px;
+      background: #ffd93d22;
+      border: 1px solid #ffd93d55;
+      border-radius: 10px;
+      font-size: 12px;
+      color: #b88a00;
+      line-height: 1.6;
+    }
+
+    [data-theme="dark"] .happiness-lock {
+      color: #ffd93d;
+    }
+
+    .happiness-lock.is-visible {
+      display: block;
+    }
+
+    .happiness-lock strong {
+      color: #e67e00;
+    }
+
+    [data-theme="dark"] .happiness-lock strong {
+      color: #ffd93d;
+    }
+
+    /* ══════════════ DISASTER RISK SECTION ══════════════ */
+    .risk-section {
+      width: 100%;
+      max-width: 520px;
+      margin: 0 auto 32px;
+      padding: 0 20px;
+      display: none;
+    }
+
+    .risk-toggle {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 18px;
+      background: #fff8e6;
+      border: 1px solid #e3b34166;
+      border-radius: var(--radius);
+      color: #b88a00;
+      font-family: var(--font-body);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+
+    [data-theme="dark"] .risk-toggle {
+      background: #1e1800;
+      color: #e3b341;
+    }
+
+    .risk-toggle:hover {
+      background: #fff0c0;
+    }
+
+    [data-theme="dark"] .risk-toggle:hover {
+      background: #2a2200;
+    }
+
+    .risk-toggle.is-open {
+      border-radius: var(--radius) var(--radius) 0 0;
+      border-bottom-color: transparent;
+    }
+
+    .risk-toggle-arrow {
+      transition: transform 0.2s;
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .risk-toggle.is-open .risk-toggle-arrow {
+      transform: rotate(180deg);
+    }
+
+    .risk-panel {
+      background: var(--surface);
+      border: 1px solid #e3b34166;
+      border-top: none;
+      border-radius: 0 0 var(--radius) var(--radius);
+      overflow: hidden;
+      display: none;
+    }
+
+    .risk-panel.is-open {
+      display: block;
+    }
+
+    .risk-source-note {
+      padding: 10px 16px;
+      font-size: 10px;
+      color: var(--source-note-color);
+      line-height: 1.7;
+      border-bottom: 1px solid var(--border);
+      background: var(--bg);
+    }
+
+    .risk-source-note a {
+      color: #b88a00;
+    }
+
+    [data-theme="dark"] .risk-source-note a {
+      color: #e3b341;
+    }
+
+    .risk-slider-wrap {
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .risk-slider-label {
+      font-size: 11px;
+      color: var(--muted);
+      white-space: nowrap;
+      font-weight: 700;
+    }
+
+    .risk-slider {
+      flex: 1;
+      accent-color: #e3b341;
+      cursor: pointer;
+    }
+
+    .risk-slider-val {
+      font-size: 12px;
+      font-weight: 700;
+      color: #b88a00;
+      white-space: nowrap;
+      min-width: 28px;
+      text-align: right;
+    }
+
+    [data-theme="dark"] .risk-slider-val {
+      color: #e3b341;
+    }
+
+    .risk-table-wrap {
+      overflow-x: auto;
+    }
+
+    .risk-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+    }
+
+    .risk-table th {
+      padding: 8px 8px;
+      text-align: center;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      color: var(--muted);
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    .risk-table th:first-child,
+    .risk-table th:nth-child(2) {
+      text-align: left;
+    }
+
+    .risk-table td {
+      padding: 9px 8px;
+      text-align: center;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .risk-table td:first-child {
+      font-weight: 700;
+      color: var(--muted);
+      text-align: left;
+    }
+
+    .risk-table td:nth-child(2) {
+      text-align: left;
+      font-weight: 700;
+    }
+
+    .risk-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .risk-table tr:hover td {
+      background: var(--row-hover-bg);
+    }
+
+    .risk-badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 10px;
+      font-size: 10px;
+      font-weight: 700;
+    }
+
+    .risk-badge.low {
+      background: #3fb95022;
+      color: #2a9440;
+    }
+
+    .risk-badge.mid {
+      background: #e3b34122;
+      color: #b88a00;
+    }
+
+    .risk-badge.high {
+      background: #f8514922;
+      color: #c0392b;
+    }
+
+    [data-theme="dark"] .risk-badge.low {
+      color: #3fb950;
+    }
+
+    [data-theme="dark"] .risk-badge.mid {
+      color: #e3b341;
+    }
+
+    [data-theme="dark"] .risk-badge.high {
+      color: #f85149;
+    }
+
+    .rank-diff {
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .rank-diff.up {
+      color: #2a9440;
+    }
+
+    .rank-diff.down {
+      color: #c0392b;
+    }
+
+    .rank-diff.same {
+      color: var(--dim);
+    }
+
+    [data-theme="dark"] .rank-diff.up {
+      color: #3fb950;
+    }
+
+    [data-theme="dark"] .rank-diff.down {
+      color: #f85149;
+    }
+
+    .risk-legend {
+      padding: 8px 16px;
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      border-top: 1px solid var(--border);
+      background: var(--bg);
+    }
+
+    .risk-legend-item {
+      font-size: 10px;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    /* ══════════ UNLOCK MODAL ══════════ */
+    .unlock-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.6);
+      z-index: 800;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      backdrop-filter: blur(4px);
+    }
+
+    .unlock-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 24px 24px 0 0;
+      padding: 28px 24px 52px;
+      width: 100%;
+      max-width: 520px;
+      text-align: center;
+      position: relative;
+      animation: slideUp 0.3s ease;
+    }
+
+    @keyframes slideUp {
+      from {
+        transform: translateY(100%);
+      }
+
+      to {
+        transform: translateY(0);
+      }
+    }
+
+    .unlock-close {
+      position: absolute;
+      top: 14px;
+      right: 18px;
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-size: 20px;
+      cursor: pointer;
+    }
+
+    .unlock-emoji {
+      font-size: 48px;
+      margin-bottom: 4px;
+    }
+
+    .unlock-title {
+      font-family: var(--font-disp);
+      font-size: 20px;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+
+    .unlock-price {
+      font-family: var(--font-disp);
+      font-size: 42px;
+      color: #ffd93d;
+      margin-bottom: 4px;
+    }
+
+    .unlock-features {
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 2;
+      margin-bottom: 20px;
+    }
+
+    .btn-pay {
+      width: 100%;
+      padding: 14px;
+      border-radius: var(--radius);
+      font-family: var(--font-body);
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-bottom: 10px;
+      transition: transform 0.15s, opacity 0.15s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn-pay:hover {
+      transform: scale(1.02);
+      opacity: 0.92;
+    }
+
+    .btn-pay-stripe {
+      background: linear-gradient(135deg, #635bff, #7c75ff);
+      color: #fff;
+      border: none;
+    }
+
+    .btn-pay-paypay {
+      background: #fff;
+      border: 2px solid #e60026;
+    }
+
+    .unlock-note {
+      font-size: 11px;
+      color: var(--dim);
+    }
+
+    .donate-section {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+
+    .donate-label {
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      margin-bottom: 8px;
+      text-align: center;
+    }
+
+    .donate-row {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .donate-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+    }
+
+    .donate-name {
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .donate-link {
+      font-size: 12px;
+      font-weight: 700;
+      color: #fff;
+      background: #e60026;
+      padding: 4px 12px;
+      border-radius: 20px;
+      text-decoration: none;
+      transition: opacity 0.15s;
+    }
+
+    .donate-link:hover {
+      opacity: 0.85;
+    }
+
+    .donate-id,
+    .donate-addr {
+      color: var(--text);
+      font-size: 11px;
+      background: var(--bg);
+      padding: 3px 8px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      cursor: pointer;
+      transition: opacity 0.15s;
+      font-family: monospace;
+    }
+
+    .donate-id:hover,
+    .donate-addr:hover {
+      opacity: 0.7;
+    }
+
+    /* ══════════ RESULT EXTRA BUTTONS ══════════ */
+    .btn-img-save,
+    .btn-compat-share {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      width: 100%;
+      padding: 11px;
+      border-radius: var(--radius);
+      cursor: pointer;
+      font-family: var(--font-body);
+      font-size: 13px;
+      font-weight: 700;
+      transition: all 0.15s;
+      margin-top: 8px;
+    }
+
+    .btn-img-save {
+      background: none;
+      border: 1.5px solid var(--border);
+      color: var(--muted);
+    }
+
+    .btn-img-save:hover {
+      border-color: var(--text);
+      color: var(--text);
+    }
+
+    .btn-compat-share {
+      background: linear-gradient(135deg, #ff6bbd18, #4d96ff18);
+      border: 1.5px solid #ff6bbd55;
+      color: #c0408a;
+    }
+
+    [data-theme="dark"] .btn-compat-share {
+      color: #ff8fcc;
+    }
+
+    .btn-compat-share:hover {
+      background: linear-gradient(135deg, #ff6bbd28, #4d96ff28);
+    }
+
+    /* ══════════ PARTNER BANNER ══════════ */
+    .partner-banner {
+      background: linear-gradient(135deg, #ff6bbd18, #4d96ff18);
+      border: 1px solid #ff6bbd44;
+      border-radius: var(--radius);
+      padding: 12px 18px;
+      font-size: 13px;
+      color: var(--text);
+      text-align: center;
+      margin-bottom: 24px;
+      max-width: 320px;
+      line-height: 1.7;
+    }
+
+    .partner-banner strong {
+      color: #c0408a;
+    }
+
+    [data-theme="dark"] .partner-banner strong {
+      color: #ff8fcc;
+    }
+
+    /* ══════════ COMPAT SCREEN ══════════ */
+    #screen-compat {
+      min-height: 100vh;
+      padding: 48px 20px 80px;
+      max-width: 520px;
+      margin: 0 auto;
+      width: 100%;
+      align-items: center;
+    }
+
+    .compat-hero {
+      text-align: center;
+      margin-bottom: 24px;
+      width: 100%;
+    }
+
+    .compat-score-wrap {
+      position: relative;
+      width: 160px;
+      height: 160px;
+      margin: 16px auto 0;
+    }
+
+    .compat-score-svg {
+      width: 160px;
+      height: 160px;
+    }
+
+    .compat-score-overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .compat-score-pct {
+      font-family: var(--font-disp);
+      font-size: 44px;
+      line-height: 1;
+    }
+
+    .compat-score-sub {
+      font-size: 10px;
+      color: var(--muted);
+      letter-spacing: 1px;
+      margin-top: 2px;
+    }
+
+    .compat-vs {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin: 16px 0 6px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .compat-vs-a {
+      color: var(--c4);
+    }
+
+    .compat-vs-b {
+      color: var(--c5);
+    }
+
+    .compat-vs-sep {
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    .compat-title {
+      font-family: var(--font-disp);
+      font-size: 24px;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+
+    .compat-catch {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.7;
+      max-width: 300px;
+      margin: 0 auto;
+    }
+
+    .compat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      margin-bottom: 14px;
+      overflow: hidden;
+      width: 100%;
+    }
+
+    .compat-card-head {
+      padding: 12px 18px;
+      border-bottom: 1px solid var(--border);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      color: var(--muted);
+      text-transform: uppercase;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .compat-legend {
+      display: flex;
+      gap: 12px;
+    }
+
+    .compat-legend span {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .dot-a {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--c4);
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
+    .dot-b {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--c5);
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
+    .compat-dim-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-bottom: 1px solid var(--dim);
+      font-size: 12px;
+    }
+
+    .compat-dim-row:last-child {
+      border-bottom: none;
+    }
+
+    .compat-dim-label {
+      flex: 1;
+      font-weight: 700;
+    }
+
+    .compat-dim-a {
+      width: 34px;
+      text-align: right;
+      font-weight: 700;
+      color: var(--c4);
+    }
+
+    .compat-dim-b {
+      width: 34px;
+      text-align: right;
+      font-weight: 700;
+      color: var(--c5);
+    }
+
+    .compat-dim-icon {
+      width: 20px;
+      text-align: center;
+      font-size: 14px;
+    }
+
+    .compat-actions {
+      display: flex;
+      gap: 8px;
+      width: 100%;
+    }
+
+    .btn-compat-retry {
+      flex: 1;
+      padding: 13px;
+      border-radius: var(--radius);
+      background: var(--type-color, #ffd93d);
+      border: none;
+      cursor: pointer;
+      font-family: var(--font-disp);
+      font-size: 14px;
+      color: #1a1a00;
+      transition: transform 0.15s;
+    }
+
+    .btn-compat-retry:hover {
+      transform: scale(1.02);
+    }
+
+    .btn-compat-back {
+      padding: 13px 18px;
+      border-radius: var(--radius);
+      background: none;
+      border: 1.5px solid var(--border);
+      cursor: pointer;
+      font-family: var(--font-body);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--muted);
+      transition: border-color 0.15s, color 0.15s;
+    }
+
+    .btn-compat-back:hover {
+      border-color: var(--text);
+      color: var(--text);
+    }
+
+    /* ── Focus styles (accessibility) ── */
+    :focus-visible {
+      outline: 2px solid #4d96ff;
+      outline-offset: 2px;
+    }
+    button:focus:not(:focus-visible),
+    a:focus:not(:focus-visible) { outline: none; }
+
+    /* ── Skip to content (a11y) ── */
+    .skip-link {
+      position: absolute;
+      top: -100px;
+      left: 16px;
+      background: var(--surface);
+      color: var(--text);
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      z-index: 1000;
+      transition: top 0.2s;
+      text-decoration: none;
+    }
+    .skip-link:focus { top: 16px; }
+
+    /* ── Footer ── */
+    .site-footer {
+      width: 100%;
+      max-width: 520px;
+      margin: 48px auto 0;
+      padding: 24px 20px 40px;
+      text-align: center;
+      font-size: 11px;
+      color: var(--dim);
+      line-height: 2;
+      position: relative;
+      z-index: 1;
+    }
+    .site-footer a {
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.15s;
+    }
+    .site-footer a:hover { color: var(--text); }
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 4px 16px;
+      margin-bottom: 8px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <a class="skip-link" href="#main-content">本文へスキップ</a>
+
+  <!-- ── Theme toggle ── -->
+  <div class="theme-toggle" role="group" aria-label="テーマ切替">
+    <label class="toggle-switch" title="ダーク/ライト切り替え">
+      <input type="checkbox" id="theme-checkbox" aria-label="ダークモード切替">
+      <div class="toggle-track"></div>
+      <div class="toggle-thumb" id="toggle-thumb">☀️</div>
+    </label>
+  </div>
+
+  <!-- ══ TOP ══ -->
+  <div id="screen-top" class="screen active" role="main">
+    <div id="main-content"></div>
+    <div id="partner-banner" class="partner-banner" style="display:none"></div>
+    <p class="top-eyebrow">価値観 × 居住地 診断</p>
+    <h1 class="top-title">すみ<br>タイプ</h1>
+    <p class="top-sub">10問に答えるだけ。<br>あなたの「住み方の本音」と<br>ぴったりの都道府県がわかる。</p>
+    <div class="top-types" id="top-types"></div>
+    <button class="btn-start" id="btn-start">診断スタート →</button>
+    <p class="top-note">全10問 ／ 約2分</p>
+  </div>
+
+  <!-- ══ QUIZ ══ -->
+  <div id="screen-quiz" class="screen" role="main" aria-label="診断クイズ">
+    <div class="quiz-nav"><button class="btn-back" id="btn-back" disabled>← 戻る</button></div>
+    <div class="quiz-progress-wrap">
+      <div class="quiz-progress-label">
+        <span id="q-label">Q1 / 10</span>
+        <span id="q-pct">0%</span>
+      </div>
+      <div class="quiz-progress-track">
+        <div class="quiz-progress-bar" id="progress-bar" style="width:0%" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" aria-label="診断の進捗"></div>
+      </div>
+    </div>
+    <div class="quiz-body">
+      <div class="quiz-q-num" id="q-num">01</div>
+      <p class="quiz-question" id="q-text"></p>
+      <div class="quiz-options" id="q-options"></div>
+    </div>
+  </div>
+
+  <!-- ══ RESULT ══ -->
+  <div id="screen-result" class="screen" role="main" aria-label="診断結果">
+    <div class="result-hero">
+      <div class="result-hero-bg" id="result-hero-bg"></div>
+      <div class="result-badge">あなたのすみタイプは</div>
+      <div class="result-emoji" id="result-emoji"></div>
+      <div class="result-type-name" id="result-type-name"></div>
+      <div class="result-catch" id="result-catch"></div>
+      <div class="result-tags" id="result-tags"></div>
+    </div>
+    <div class="result-cards">
+      <!-- Personality -->
+      <div class="result-card fade-in">
+        <div class="result-card-head">🧬 どんなタイプ？</div>
+        <div class="result-desc" id="result-desc"></div>
+      </div>
+      <!-- Weights -->
+      <div class="result-card fade-in" style="animation-delay:0.1s">
+        <div class="result-card-head">📊 あなたの価値観ウェイト</div>
+        <div class="weight-bars" id="weight-bars"></div>
+      </div>
+      <!-- Prefecture ranking -->
+      <div class="result-card fade-in" style="animation-delay:0.2s">
+        <div class="result-card-head" id="pref-card-head">🗾 あなたに合う都道府県</div>
+        <div class="pref-list" id="pref-list"></div>
+        <!-- paywall rows for ranks 6+ -->
+        <div id="pref-paywall"></div>
+        <div id="pref-collapse-wrap" style="display:none;text-align:center;padding:8px 18px">
+          <button class="btn-pref-collapse" id="btn-pref-collapse">▲ 上位5件に戻す</button>
+        </div>
+        <div class="paywall-cta" id="pref-paywall-cta" style="display:none">
+          <div class="premium-btn-row">
+            <button class="btn-unlock" id="btn-unlock-all">
+              🔒 全47都道府県を見る
+            </button>
+          </div>
+        </div>
+        <!-- 幸福度ボタン（プレミアム時も表示） -->
+        <div class="happiness-wrap" id="happiness-wrap">
+          <div class="happiness-row">
+            <button class="btn-happiness" id="btn-happiness">
+              🔒 幸福度を考慮する
+            </button>
+          </div>
+          <div class="happiness-panel" id="happiness-panel">
+            <div class="happiness-slider-row">
+              <span class="happiness-slider-label">幸福度の影響度</span>
+              <input class="happiness-slider" id="happiness-slider" type="range" min="10" max="50" value="30">
+              <span class="happiness-slider-val" id="happiness-slider-val">30%</span>
+            </div>
+            <p class="happiness-source">
+              出典: <a href="https://www.jri.co.jp/page.jsp?id=102852"
+                target="_blank">日本総合研究所「全47都道府県幸福度ランキング2022年版」</a>（寺島実郎監修）<br>
+              健康・文化・仕事・生活・教育の5分野を統合したスコア。東京は例年20位前後。
+            </p>
+          </div>
+        </div>
+        <!-- Logic -->
+        <div class="result-card fade-in" style="animation-delay:0.3s">
+          <button class="accordion-btn" id="logic-toggle">
+            <span>🔍 計算ロジックを見る</span>
+            <span class="accordion-icon">▼</span>
+          </button>
+          <div class="accordion-body" id="logic-body">
+            <div class="accordion-body-inner" id="logic-content"></div>
+          </div>
+        </div>
+        <!-- Source (open) -->
+        <div class="result-card fade-in" style="animation-delay:0.35s">
+          <button class="accordion-btn" id="source-toggle">
+            <span>📚 使用データソースを見る</span>
+            <span class="accordion-icon">▼</span>
+          </button>
+          <div class="accordion-body" id="source-body">
+            <div class="accordion-body-inner">
+              <ul style="padding-left:16px; margin:0; line-height:2;">
+                <li>総務省統計局「住民基本台帳人口移動報告」</li>
+                <li>総務省「地域経済分析システム（RESAS）」</li>
+                <li>厚生労働省「賃金構造基本統計調査」</li>
+                <li>国土交通省「都市公園等の整備状況」</li>
+                <li>内閣府「地方創生推進事務局　移住推進データ」</li>
+                <li>全国知事会「都道府県別生活コスト指数」</li>
+                <li>各都道府県公式統計資料（推計値を偏差値化）</li>
+                <li><a href="https://www.jri.co.jp/page.jsp?id=102852" target="_blank"
+                    style="color:inherit">日本総合研究所「全47都道府県幸福度ランキング2022年版」</a>（寺島実郎監修・プレミアム機能で使用）</li>
+              </ul>
+              <p style="margin-top:10px; font-size:11px; color:var(--muted)">※各指標を独自に正規化・加重平均した推計値です。公式発表数値とは異なる場合があります。
+              </p>
+            </div>
+          </div>
+        </div>
+        <!-- Actions -->
+        <div class="result-card fade-in" style="animation-delay:0.4s">
+          <div class="result-actions" style="padding: 16px 18px;">
+            <div class="share-container">
+              <div class="share-buttons">
+                <div class="share-row-main">
+                  <button class="btn-share x" id="btn-share-x">
+                    <svg class="share-icon" viewBox="0 0 1200 1227" xmlns="http://www.w3.org/2000/svg">
+                      <path
+                        d="M714.163 519.284L1160.89 0H1055.03L667.137 450.887L357.328 0H0L468.492 681.821L0 1226.37H105.866L515.491 750.218L842.672 1226.37H1200L714.137 519.284H714.163ZM569.165 687.828L521.697 619.934L144.011 79.6944H306.615L611.412 515.685L658.88 583.579L1055.08 1150.3H892.476L569.165 687.854V687.828Z" />
+                    </svg>
+                    ポスト
+                  </button>
+                  <button class="btn-share line" id="btn-share-line">
+                    <svg class="share-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                      <path
+                        d="M24 10.304c0-5.369-5.383-9.738-12-9.738-6.616 0-12 4.369-12 9.738 0 4.814 4.269 8.846 10.036 9.608.391.084.922.258 1.057.592.121.303.079.778.039 1.085l-.171 1.027c-.053.303-.242 1.186 1.039.647 1.281-.54 6.911-4.069 9.428-6.967 1.739-1.907 2.572-3.843 2.572-5.992z" />
+                    </svg>
+                    送る
+                  </button>
+                </div>
+                <button class="btn-share-other" id="btn-share-native">
+                  <svg class="share-icon" style="width:14px;height:14px;" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="18" cy="5" r="3"></circle>
+                    <circle cx="6" cy="12" r="3"></circle>
+                    <circle cx="18" cy="19" r="3"></circle>
+                    <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+                    <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+                  </svg>
+                  その他の方法でシェア
+                </button>
+                <button class="btn-img-save" id="btn-img-save">🖼️ 画像カードを保存（カメラロール）</button>
+                <button class="btn-compat-share" id="btn-compat-share">💑 パートナーに送って相性チェック</button>
+              </div>
+            </div>
+            <button class="btn-retry" id="btn-retry">もう一回やり直す</button>
+            <button class="btn-retry" id="btn-back-top" style="margin-top:6px">🏠 トップに戻る</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+
+    <!-- ══ DISASTER RISK ══ -->
+    <div class="risk-section" id="risk-section">
+      <button class="risk-toggle" id="risk-toggle">
+        <span>⚠️ 災害リスクも確認する</span>
+        <span class="risk-toggle-arrow">▼</span>
+      </button>
+      <div class="risk-panel" id="risk-panel">
+        <div class="risk-source-note">
+          データ出典（推計値）：
+          <a href="https://www.j-shis.bosai.go.jp/" target="_blank">地震 — 防災科研 J-SHIS</a> /
+          <a href="https://www.bousai.go.jp/" target="_blank">津波 — 内閣府防災</a> /
+          <a href="https://disaportal.gsi.go.jp/" target="_blank">洪水 — 国交省ハザードマップ</a> /
+          <a href="https://www.jma.go.jp/" target="_blank">台風 — 気象庁</a><br>
+          ※各リスクは公開情報を基にした1〜5の推計スコアです（1=低リスク、5=高リスク）。2024年能登半島地震（石川・富山・新潟）の被災実績を反映。ただし直近の被災実績が完全には反映されていない場合があります。
+        </div>
+        <div class="risk-slider-wrap">
+          <span class="risk-slider-label">安全重視度</span>
+          <input class="risk-slider" id="risk-weight-slider" type="range" min="0" max="50" value="20">
+          <span class="risk-slider-val" id="risk-weight-val">20%</span>
+        </div>
+        <div class="risk-table-wrap">
+          <table class="risk-table">
+            <thead>
+              <tr>
+                <th>順位</th>
+                <th>都道府県</th>
+                <th>🏔<br>地震</th>
+                <th>🌊<br>津波</th>
+                <th>🌧<br>洪水</th>
+                <th>🌀<br>台風</th>
+                <th>総合</th>
+                <th>差分</th>
+              </tr>
+            </thead>
+            <tbody id="risk-tbody"></tbody>
+          </table>
+        </div>
+        <div class="risk-legend">
+          <div class="risk-legend-item"><span class="pip pip-on" data-lv="1"
+              style="width:8px;height:8px;display:inline-block;border-radius:2px;margin-right:3px"></span>1=低</div>
+          <div class="risk-legend-item"><span class="pip pip-on" data-lv="3"
+              style="width:8px;height:8px;display:inline-block;border-radius:2px;margin-right:3px"></span>3=中</div>
+          <div class="risk-legend-item"><span class="pip pip-on" data-lv="5"
+              style="width:8px;height:8px;display:inline-block;border-radius:2px;margin-right:3px"></span>5=高</div>
+          <div class="risk-legend-item" style="color:var(--dim);font-size:10px">※推計値。市区町村レベルでは大きく異なります</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ UNLOCK MODAL ══ -->
+    <div class="unlock-overlay" id="unlock-overlay" style="display:none">
+      <div class="unlock-box">
+        <button class="unlock-close" id="unlock-close">✕</button>
+        <div class="unlock-emoji">🗾</div>
+        <div class="unlock-title">プレミアムを解放</div>
+        <div class="unlock-price">¥300</div>
+        <div class="unlock-features">
+          ✅ 全47都道府県ランキング<br>
+          ✅ 幸福度補正モード<br>
+          ✅ 買い切り・永久有効
+        </div>
+        <script async src="https://js.stripe.com/v3/buy-button.js"></script>
+        <stripe-buy-button buy-button-id="buy_btn_1TBHA8BRXcBKSzCsNhSGFtX0"
+          publishable-key="pk_live_51TBGcOBRXcBKSzCssQK0RuUXcWwu6iTafRThbaa4z4Rpo2kYzbDttYb6jkDnONFhQB0qb4VfugqOXXx7QhlQA0GA000p7s2LtZ"></stripe-buy-button>
+        <div class="unlock-note" style="margin-top:8px">※ 決済完了後、自動でプレミアムが解放されます</div>
+        <div class="donate-section">
+          <div class="donate-label">💜 任意の応援（プレミアム解放とは別です）</div>
+          <div class="donate-row">
+            <div class="donate-item">
+              <span class="donate-name">PayPay で応援</span>
+              <a class="donate-link" id="paypay-link" href="https://qr.paypay.ne.jp/p2p01_QWxa81geopYaKwbk"
+                target="_blank" rel="noopener">送る →</a>
+            </div>
+            <div class="donate-item">
+              <span class="donate-name">JPYC (Polygon)</span>
+              <span class="donate-addr" id="jpyc-addr">0x60cda56687D75c7e44423d9805EAE31b85832b18</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ COMPAT SCREEN ══ -->
+    <div id="screen-compat" class="screen" role="main" aria-label="相性チェック">
+      <div class="compat-hero">
+        <div class="compat-vs">
+          <span class="compat-vs-a" id="compat-my-name"></span>
+          <span class="compat-vs-sep">×</span>
+          <span class="compat-vs-b" id="compat-partner-name"></span>
+        </div>
+        <div class="compat-score-wrap">
+          <svg class="compat-score-svg" viewBox="0 0 160 160">
+            <circle cx="80" cy="80" r="54" fill="none" stroke="var(--border)" stroke-width="10" />
+            <circle id="compat-circle-fg" cx="80" cy="80" r="54" fill="none" stroke="#ff6bbd" stroke-width="10"
+              stroke-linecap="round" stroke-dasharray="339" stroke-dashoffset="339" transform="rotate(-90 80 80)"
+              style="transition: stroke-dashoffset 1s ease, stroke 0.5s" />
+          </svg>
+          <div class="compat-score-overlay">
+            <span class="compat-score-pct" id="compat-score-pct">--</span>
+            <span class="compat-score-sub">相性スコア</span>
+          </div>
+        </div>
+        <div class="compat-title" id="compat-title" style="margin-top:16px"></div>
+        <div class="compat-catch" id="compat-catch"></div>
+      </div>
+      <div style="width:100%;max-width:520px;padding:0 20px">
+        <div class="compat-card">
+          <div class="compat-card-head">
+            <span>📊 価値観の比較</span>
+            <div class="compat-legend">
+              <span><i class="dot-a"></i> <span id="compat-legend-a">あなた</span></span>
+              <span><i class="dot-b"></i> <span id="compat-legend-b">相手</span></span>
+            </div>
+          </div>
+          <div id="compat-dims"></div>
+        </div>
+        <div class="compat-actions">
+          <button class="btn-compat-retry" id="btn-compat-retry">もう一回診断</button>
+          <button class="btn-compat-back" id="btn-compat-back">← 自分の結果</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="toast" id="toast">コピーしました！</div>
+
+    <!-- ── Footer ── -->
+    <footer class="site-footer" id="site-footer">
+      <div class="footer-links">
+        <a href="/tokushoho.html">特定商取引法に基づく表記</a>
+        <a href="/privacy.html">プライバシーポリシー</a>
+        <a href="/terms.html">利用規約</a>
+        <a href="mailto:hello@sumitype.com">お問い合わせ</a>
+      </div>
+      <p>© 2024-2026 すみタイプ診断</p>
+    </footer>
+
+    <script>
+      /* ══════════════════════════════════════════════════════
+         📊 PREFECTURE DATA
+         ══════════════════════════════════════════════════════ */
+      const PREFECTURES = [
+        { id: 1, name: "北海道", short: "北海道", scores: { cost: 62, career: 38, nature: 80, infra: 48, community: 44, future: 42 } },
+        { id: 2, name: "青森県", short: "青森", scores: { cost: 72, career: 28, nature: 74, infra: 35, community: 38, future: 30 } },
+        { id: 3, name: "岩手県", short: "岩手", scores: { cost: 74, career: 30, nature: 76, infra: 33, community: 36, future: 31 } },
+        { id: 4, name: "宮城県", short: "宮城", scores: { cost: 62, career: 52, nature: 58, infra: 58, community: 54, future: 52 } },
+        { id: 5, name: "秋田県", short: "秋田", scores: { cost: 75, career: 25, nature: 72, infra: 32, community: 33, future: 26 } },
+        { id: 6, name: "山形県", short: "山形", scores: { cost: 74, career: 30, nature: 70, infra: 34, community: 44, future: 30 } },
+        { id: 7, name: "福島県", short: "福島", scores: { cost: 70, career: 34, nature: 66, infra: 40, community: 40, future: 34 } },
+        { id: 8, name: "茨城県", short: "茨城", scores: { cost: 63, career: 54, nature: 56, infra: 55, community: 45, future: 52 } },
+        { id: 9, name: "栃木県", short: "栃木", scores: { cost: 65, career: 50, nature: 62, infra: 52, community: 46, future: 46 } },
+        { id: 10, name: "群馬県", short: "群馬", scores: { cost: 66, career: 48, nature: 60, infra: 52, community: 44, future: 44 } },
+        { id: 11, name: "埼玉県", short: "埼玉", scores: { cost: 44, career: 62, nature: 44, infra: 72, community: 58, future: 58 } },
+        { id: 12, name: "千葉県", short: "千葉", scores: { cost: 46, career: 62, nature: 52, infra: 70, community: 58, future: 58 } },
+        { id: 13, name: "東京都", short: "東京", scores: { cost: 22, career: 98, nature: 28, infra: 98, community: 72, future: 98 } },
+        { id: 14, name: "神奈川県", short: "神奈川", scores: { cost: 32, career: 80, nature: 48, infra: 88, community: 64, future: 80 } },
+        { id: 15, name: "新潟県", short: "新潟", scores: { cost: 70, career: 36, nature: 66, infra: 44, community: 46, future: 36 } },
+        { id: 16, name: "富山県", short: "富山", scores: { cost: 70, career: 46, nature: 68, infra: 50, community: 56, future: 44 } },
+        { id: 17, name: "石川県", short: "石川", scores: { cost: 64, career: 48, nature: 64, infra: 52, community: 56, future: 48 } },
+        { id: 18, name: "福井県", short: "福井", scores: { cost: 70, career: 46, nature: 66, infra: 46, community: 60, future: 42 } },
+        { id: 19, name: "山梨県", short: "山梨", scores: { cost: 66, career: 40, nature: 72, infra: 46, community: 46, future: 40 } },
+        { id: 20, name: "長野県", short: "長野", scores: { cost: 64, career: 44, nature: 82, infra: 48, community: 54, future: 46 } },
+        { id: 21, name: "岐阜県", short: "岐阜", scores: { cost: 66, career: 50, nature: 66, infra: 54, community: 50, future: 46 } },
+        { id: 22, name: "静岡県", short: "静岡", scores: { cost: 58, career: 58, nature: 68, infra: 60, community: 54, future: 52 } },
+        { id: 23, name: "愛知県", short: "愛知", scores: { cost: 50, career: 78, nature: 48, infra: 80, community: 60, future: 78 } },
+        { id: 24, name: "三重県", short: "三重", scores: { cost: 66, career: 48, nature: 66, infra: 52, community: 50, future: 44 } },
+        { id: 25, name: "滋賀県", short: "滋賀", scores: { cost: 60, career: 56, nature: 64, infra: 60, community: 54, future: 54 } },
+        { id: 26, name: "京都府", short: "京都", scores: { cost: 42, career: 64, nature: 62, infra: 72, community: 62, future: 66 } },
+        { id: 27, name: "大阪府", short: "大阪", scores: { cost: 36, career: 82, nature: 34, infra: 88, community: 68, future: 80 } },
+        { id: 28, name: "兵庫県", short: "兵庫", scores: { cost: 46, career: 64, nature: 60, infra: 72, community: 58, future: 60 } },
+        { id: 29, name: "奈良県", short: "奈良", scores: { cost: 56, career: 46, nature: 62, infra: 58, community: 50, future: 44 } },
+        { id: 30, name: "和歌山県", short: "和歌山", scores: { cost: 68, career: 34, nature: 74, infra: 42, community: 44, future: 34 } },
+        { id: 31, name: "鳥取県", short: "鳥取", scores: { cost: 72, career: 28, nature: 74, infra: 36, community: 44, future: 30 } },
+        { id: 32, name: "島根県", short: "島根", scores: { cost: 72, career: 28, nature: 76, infra: 34, community: 46, future: 30 } },
+        { id: 33, name: "岡山県", short: "岡山", scores: { cost: 62, career: 50, nature: 60, infra: 58, community: 52, future: 48 } },
+        { id: 34, name: "広島県", short: "広島", scores: { cost: 58, career: 58, nature: 60, infra: 64, community: 56, future: 56 } },
+        { id: 35, name: "山口県", short: "山口", scores: { cost: 68, career: 38, nature: 66, infra: 46, community: 44, future: 36 } },
+        { id: 36, name: "徳島県", short: "徳島", scores: { cost: 68, career: 34, nature: 68, infra: 40, community: 42, future: 36 } },
+        { id: 37, name: "香川県", short: "香川", scores: { cost: 64, career: 42, nature: 60, infra: 50, community: 52, future: 40 } },
+        { id: 38, name: "愛媛県", short: "愛媛", scores: { cost: 66, career: 38, nature: 66, infra: 46, community: 48, future: 38 } },
+        { id: 39, name: "高知県", short: "高知", scores: { cost: 68, career: 30, nature: 78, infra: 36, community: 44, future: 32 } },
+        { id: 40, name: "福岡県", short: "福岡", scores: { cost: 54, career: 70, nature: 54, infra: 74, community: 66, future: 74 } },
+        { id: 41, name: "佐賀県", short: "佐賀", scores: { cost: 70, career: 34, nature: 66, infra: 42, community: 48, future: 36 } },
+        { id: 42, name: "長崎県", short: "長崎", scores: { cost: 66, career: 34, nature: 68, infra: 44, community: 50, future: 36 } },
+        { id: 43, name: "熊本県", short: "熊本", scores: { cost: 64, career: 42, nature: 70, infra: 50, community: 52, future: 44 } },
+        { id: 44, name: "大分県", short: "大分", scores: { cost: 68, career: 38, nature: 72, infra: 46, community: 50, future: 38 } },
+        { id: 45, name: "宮崎県", short: "宮崎", scores: { cost: 68, career: 34, nature: 74, infra: 40, community: 48, future: 36 } },
+        { id: 46, name: "鹿児島県", short: "鹿児島", scores: { cost: 68, career: 34, nature: 74, infra: 42, community: 50, future: 36 } },
+        { id: 47, name: "沖縄県", short: "沖縄", scores: { cost: 58, career: 36, nature: 88, infra: 48, community: 64, future: 54 } },
+      ];
+
+      /* ══════════════════════════════════════════════════════
+         🎭 TYPES
+         ══════════════════════════════════════════════════════ */
+      // type determined by which 2 weight dims are highest after quiz
+      const CATS = [
+        { key: "cost", label: "生活コスト", icon: "💴" },
+        { key: "career", label: "キャリア", icon: "💼" },
+        { key: "nature", label: "自然・環境", icon: "🌿" },
+        { key: "infra", label: "利便性", icon: "🚆" },
+        { key: "community", label: "人とのつながり", icon: "👥" },
+        { key: "future", label: "将来性", icon: "🚀" },
+      ];
+
+      const TYPES = [
+        {
+          id: "nomad",
+          name: "ノマド放浪型",
+          emoji: "🌏",
+          color: "#6bcb77",
+          catch: "どこでも生きていけるやつ",
+          tags: ["#フリーランス向き", "#転居ウェルカム", "#自然と仕事両立"],
+          desc: "「どこに住んでるの？」と聞かれると、少し間が空く。住所よりWi-Fiの速さを先に確認するタイプ。新しい土地で知り合いゼロでも、1ヶ月あれば行きつけができる。「定住」という言葉に、なんとなく負けた感じがする。でも別に自由人ぶってるわけでもなく、ただ「ここじゃないとダメ」な理由が見つからないだけ。",
+          weights: { cost: 18, career: 18, nature: 30, infra: 12, community: 12, future: 10 },
+          keys: ["nature", "career"],
+        },
+        {
+          id: "urban",
+          name: "都市開拓型",
+          emoji: "🏙️",
+          color: "#4d96ff",
+          catch: "街の熱量に飯食わせてもらってるやつ",
+          tags: ["#都市圏向き", "#キャリア重視", "#利便性最高"],
+          desc: "夜の22時でも人がいる街が、なぜか落ち着く。選択肢が多いことが「豊かさ」だと思っている。実家に帰ると3日で飽きる。「不便を楽しむ」という感覚が正直よくわからない。その代わり、都市の中で生き延びる嗅覚は鋭い。人脈と情報が資産だと体で知っている。",
+          weights: { cost: 10, career: 30, nature: 8, infra: 28, community: 14, future: 10 },
+          keys: ["career", "infra"],
+        },
+        {
+          id: "roots",
+          name: "根っこ定着型",
+          emoji: "🌳",
+          color: "#ff9f43",
+          catch: "地元最高って心の底から思えるやつ",
+          tags: ["#地域密着", "#人間関係重視", "#安定志向"],
+          desc: "行きつけの店で名前を覚えてもらっているのが、地味に好き。何かあったとき頼れる人が近くにいることを、空気みたいに大事にしている。移住に憧れる気持ちはわかるけど、「知り合いゼロの土地で暮らす」を想像すると手が止まる。それが弱さじゃなくて、人と場所への本物の愛着だと思っている。",
+          weights: { cost: 20, career: 12, nature: 18, infra: 16, community: 28, future: 6 },
+          keys: ["community", "cost"],
+        },
+        {
+          id: "cospa",
+          name: "コスパ賢者型",
+          emoji: "💴",
+          color: "#ffd93d",
+          catch: "コスパで全部語れるやつ",
+          tags: ["#家賃第一主義", "#可処分所得最大化", "#賢い選択"],
+          desc: "手取りと家賃の比率を、なんとなく把握している。「家賃10万払うなら地方でその分貯めた方がよくない？」という計算が、頭の片隅で常に動いている。節約が目的じゃなくて、無駄が嫌いなだけ。その鋭さで、人より早く「コスパのいい人生」の解像度が上がっていく。",
+          weights: { cost: 36, career: 22, nature: 14, infra: 14, community: 8, future: 6 },
+          keys: ["cost", "career"],
+        },
+        {
+          id: "social",
+          name: "人情沼型",
+          emoji: "👥",
+          color: "#ff6bbd",
+          catch: "人が好きすぎて離れられないやつ",
+          tags: ["#人口密度高め希望", "#コミュニティ重視", "#飲み会皆勤賞"],
+          desc: "家賃より「あの人が近くにいるかどうか」で住む場所を決めがち。引っ越し候補地が出ると、真っ先に「そっちに誰かいる？」と聞く。孤独に慣れていないわけじゃないけど、積極的に選ぼうとも思わない。人と食べる飯は、ひとりで食べるより明らかにうまい。それを知っている。",
+          weights: { cost: 12, career: 14, nature: 12, infra: 22, community: 32, future: 8 },
+          keys: ["community", "infra"],
+        },
+        {
+          id: "hermit",
+          name: "山奥仙人型",
+          emoji: "🏔️",
+          color: "#48dbfb",
+          catch: "文明をそっと捨てようとしてるやつ",
+          tags: ["#脱都市志向", "#自然最優先", "#コスパも大事"],
+          desc: "空気のよさを、体が先に感知する。窓から緑が見えると、なぜか集中できる。都心に長くいると、何かが少しずつ削られる感覚がある。「自然派」とか「スローライフ」とかいうラベルは別に好きじゃないけど、電車の音が聞こえない場所で朝を迎えると、ただ機嫌がいい。それだけ。",
+          weights: { cost: 24, career: 10, nature: 40, infra: 10, community: 10, future: 6 },
+          keys: ["nature", "cost"],
+        },
+        {
+          id: "startup",
+          name: "スタートアップ体質型",
+          emoji: "🚀",
+          color: "#ff6b6b",
+          catch: "3年後に起業してそうなやつ",
+          tags: ["#成長環境重視", "#チャンスを嗅ぎ取る", "#将来性ファースト"],
+          desc: "住む街を選ぶとき、不動産サイトより先に「その地域の5年後」を検索している。補助金情報・行政DX・創業支援、全部チェックしたことがある。「エコシステム」という言葉を自然に使う。今の環境に不満はないけど、もっといい環境があるなら動くという選択肢が常にある。チャンスのにおいを嗅ぎ取る鼻が、人より少し発達している。",
+          weights: { cost: 10, career: 26, nature: 8, infra: 14, community: 10, future: 32 },
+          keys: ["future", "career"],
+        },
+        {
+          id: "harmony",
+          name: "まあるい調和型",
+          emoji: "☯️",
+          color: "#a06bff",
+          catch: "誰とでも仲良くなれるやつ",
+          tags: ["#バランス感覚", "#どこでも暮らせる", "#環境適応力高め"],
+          desc: "「住むならどこがいい？」と聞かれると、少し困る。強いこだわりがないのは、鈍感なんじゃなくて、どこに行っても楽しみを見つけられるから。引っ越し先で3ヶ月もすれば行きつけができて、半年で「ここ悪くないな」と思っている。自分を変えるより環境に馴染む方が得意。それは弱さじゃなく、たぶん一番しなやかな生き方。",
+          weights: { cost: 18, career: 18, nature: 16, infra: 18, community: 18, future: 12 },
+          keys: ["infra", "community"],
+        },
+      ];
+
+      /* ══════════════════════════════════════════════════════
+         ❓ QUESTIONS
+         Each answer: { text, icon, effect: { dim: +N } }
+         ══════════════════════════════════════════════════════ */
+      const QUESTIONS = [
+        {
+          // 行動ベース。「理想」ではなく「実際どうした」
+          text: "先週の休日、実際どう過ごした？（近いやつで）",
+          opts: [
+            { icon: "🛋️", text: "家でゴロゴロかNetflix", e: { cost: 3, infra: 1 } },
+            { icon: "🍻", text: "誰かと飯 or 飲み", e: { community: 3, infra: 2 } },
+            { icon: "💻", text: "副業・勉強・自分の作業", e: { career: 3, future: 2 } },
+            { icon: "🚶", text: "ひとりで出かけた（自然でも街でも）", e: { nature: 2, cost: 2 } },
+          ]
+        },
+        {
+          // 全選択肢が「変化・行動」。「現状維持」パターンなし
+          text: "5年後どうなってたい？本音で",
+          opts: [
+            { icon: "💰", text: "年収上げてる・資産増えてる", e: { career: 3, cost: 2 } },
+            { icon: "🚀", text: "自分で何か立ち上げてる", e: { future: 4, career: 2 } },
+            { icon: "❤️", text: "大事な人との時間がもっと増えてる", e: { community: 4, cost: 1 } },
+            { icon: "🏋️", text: "スキルか体か、何かが明らかに伸びてる", e: { career: 3, future: 2 } },
+          ]
+        },
+        {
+          // 旅行→体験の曖昧さを排除。お金の使い方を具体化
+          text: "直近でお金使ったの、何？",
+          opts: [
+            { icon: "🍽️", text: "外食・飲み代", e: { community: 3, infra: 2 } },
+            { icon: "📱", text: "サービス・サブスク・ガジェット", e: { future: 2, infra: 2 } },
+            { icon: "📚", text: "本・講座・スキルアップ系", e: { career: 4, future: 1 } },
+            { icon: "💳", text: "あんまり使ってない・貯めてる", e: { cost: 4 } },
+          ]
+        },
+        {
+          // 「自然に囲まれた場所」絵文字の優位を消す。全選択肢を同等に
+          text: "引っ越しするとしたら、最初に調べるのは？",
+          opts: [
+            { icon: "📍", text: "駅近か・コンビニ・スーパーの距離", e: { infra: 4 } },
+            { icon: "💴", text: "家賃・初期費用", e: { cost: 4 } },
+            { icon: "👥", text: "友達や知り合いが近くにいるか", e: { community: 4 } },
+            { icon: "📈", text: "その街の将来性・開発計画", e: { future: 3, career: 2 } },
+          ]
+        },
+        {
+          // 「リモートでどこでも」→自然に流れる罠を修正
+          text: "仕事、ぶっちゃけどうしたい？",
+          opts: [
+            { icon: "🏆", text: "ガンガン稼いでキャリア上げたい", e: { career: 4, infra: 1 } },
+            { icon: "⚡", text: "自分でビジネスやって収入を自由にしたい", e: { future: 4, career: 2 } },
+            { icon: "🤝", text: "職場の人間関係よければそれでいい", e: { community: 3, infra: 2 } },
+            { icon: "🔒", text: "安定が一番。長く同じ場所で働きたい", e: { cost: 3, infra: 2 } },
+          ]
+        },
+        {
+          // 行動ベース。「理想」削除
+          text: "土日、友達から急に「今日暇？」って連絡来たら？",
+          opts: [
+            { icon: "🎉", text: "即返信して合流する", e: { community: 4, infra: 1 } },
+            { icon: "🤔", text: "内容による・誰が来るかによる", e: { community: 2, cost: 2 } },
+            { icon: "💻", text: "作業してたからちょっと…ってなる", e: { career: 3, future: 2 } },
+            { icon: "😌", text: "今日はひとりでいたい気分", e: { cost: 2, nature: 2 } },
+          ]
+        },
+        {
+          // 案A：自然志向を「無理なもの」で検出。全4択が異なる指標
+          text: "住む場所で「これは無理」ってなるのは？",
+          opts: [
+            { icon: "🏭", text: "工場や幹線道路が窓から見える", e: { nature: 4 } },
+            { icon: "🌳", text: "緑ゼロ・空が狭い・息が詰まる感じ", e: { nature: 3, cost: 1 } },
+            { icon: "🏜️", text: "近所に知り合いゼロで完全孤立", e: { community: 4 } },
+            { icon: "🚇", text: "駅まで歩いて15分・コンビニもない", e: { infra: 4 } },
+          ]
+        },
+        {
+          // ストレス発散の「自然」一択感を壊す
+          text: "テンション下がってるとき、実際どうする？",
+          opts: [
+            { icon: "🎤", text: "誰かに話す・外に出て発散", e: { community: 3, infra: 2 } },
+            { icon: "💪", text: "仕事か作業に集中して忘れる", e: { career: 3, future: 1 } },
+            { icon: "🛒", text: "何か買う・うまいもの食べる", e: { cost: 2, infra: 2 } },
+            { icon: "🌀", text: "ひとりでぼーっとする時間が必要", e: { nature: 2, cost: 3 } },
+          ]
+        },
+        {
+          // 「地方でのんびり」の漠然としたロマンを解体
+          text: "もし今すぐ引っ越せるとして、選ぶのは？",
+          opts: [
+            { icon: "🏙️", text: "東京・大阪・福岡などの都市圏", e: { career: 3, infra: 3 } },
+            { icon: "🌆", text: "政令市・中核市くらいの程よい街", e: { infra: 2, community: 2, cost: 2 } },
+            { icon: "🏘️", text: "地元か地元に近いエリア", e: { community: 4, cost: 2 } },
+            { icon: "🌐", text: "まだ行ったことない場所に飛び込む", e: { future: 4, nature: 1 } },
+          ]
+        },
+        {
+          // 「自由になりたい」の自然バイアスを修正
+          text: "最後！正直、今いちばん足りてないのは？",
+          opts: [
+            { icon: "💰", text: "お金・収入", e: { cost: 3, career: 2 } },
+            { icon: "🔥", text: "やりがい・チャンス", e: { future: 3, career: 3 } },
+            { icon: "❤️", text: "人とのつながり・関係性", e: { community: 4 } },
+            { icon: "🕐", text: "時間・自分のペース", e: { cost: 2, future: 2 } },
+          ]
+        },
+      ];
+
+
+      /* ══════════════════════════════════════════════════════
+         ⚙️ STATE
+         ══════════════════════════════════════════════════════ */
+      let qIndex = 0;
+      let scores = { cost: 0, career: 0, nature: 0, infra: 0, community: 0, future: 0 };
+      let answerHistory = []; // [{scores snapshot before answer}]
+      let prefShowAll = false;
+      let resultType = null;
+      let resultWeights = null;
+      let resultRanked = null;
+
+      // Happiness / Risk state
+      let happinessMode = false;
+      let happinessWeight = 30;
+      let riskWeight = 20;
+
+      /* ══════════════════════════════════════════════════════
+         😊 HAPPINESS DATA
+         出典: 日本総合研究所「全47都道府県幸福度ランキング2022年版」
+         ══════════════════════════════════════════════════════ */
+      const HAPPINESS = {
+        1: 58, 2: 56, 3: 60, 4: 57, 5: 55, 6: 64, 7: 60, 8: 58, 9: 62, 10: 61,
+        11: 56, 12: 57, 13: 52, 14: 55, 15: 68, 16: 76, 17: 74, 18: 82, 19: 66, 20: 72,
+        21: 65, 22: 63, 23: 60, 24: 66, 25: 67, 26: 61, 27: 50, 28: 59, 29: 64, 30: 60,
+        31: 63, 32: 65, 33: 64, 34: 63, 35: 61, 36: 60, 37: 66, 38: 62, 39: 58, 40: 61,
+        41: 64, 42: 60, 43: 63, 44: 62, 45: 63, 46: 61, 47: 70,
+      };
+
+      /* ══════════════════════════════════════════════════════
+         ⚠️ DISASTER RISK DATA  (1=低リスク, 5=高リスク)
+         出典: 防災科研J-SHIS / 内閣府防災 / 国交省ハザードマップ / 気象庁
+         ══════════════════════════════════════════════════════ */
+      const DISASTER_RISK = {
+        1: { eq: 2, ts: 1, fl: 2, ty: 2 }, 2: { eq: 2, ts: 2, fl: 2, ty: 1 }, 3: { eq: 2, ts: 2, fl: 2, ty: 1 },
+        4: { eq: 2, ts: 2, fl: 3, ty: 1 }, 5: { eq: 2, ts: 1, fl: 2, ty: 1 }, 6: { eq: 2, ts: 1, fl: 3, ty: 1 },
+        7: { eq: 2, ts: 1, fl: 3, ty: 1 }, 8: { eq: 3, ts: 1, fl: 3, ty: 2 }, 9: { eq: 3, ts: 1, fl: 2, ty: 2 },
+        10: { eq: 2, ts: 1, fl: 3, ty: 2 }, 11: { eq: 3, ts: 1, fl: 4, ty: 2 }, 12: { eq: 3, ts: 1, fl: 4, ty: 2 },
+        13: { eq: 4, ts: 1, fl: 4, ty: 2 }, 14: { eq: 4, ts: 2, fl: 3, ty: 2 }, 15: { eq: 2, ts: 3, fl: 3, ty: 1 },
+        16: { eq: 2, ts: 3, fl: 2, ty: 1 }, 17: { eq: 4, ts: 4, fl: 2, ty: 1 }, 18: { eq: 2, ts: 2, fl: 2, ty: 1 },
+        19: { eq: 2, ts: 1, fl: 2, ty: 2 }, 20: { eq: 2, ts: 1, fl: 2, ty: 1 }, 21: { eq: 3, ts: 1, fl: 3, ty: 2 },
+        22: { eq: 4, ts: 3, fl: 3, ty: 2 }, 23: { eq: 3, ts: 3, fl: 4, ty: 2 }, 24: { eq: 3, ts: 3, fl: 3, ty: 2 },
+        25: { eq: 3, ts: 1, fl: 3, ty: 2 }, 26: { eq: 3, ts: 1, fl: 3, ty: 2 }, 27: { eq: 3, ts: 2, fl: 4, ty: 2 },
+        28: { eq: 3, ts: 2, fl: 3, ty: 2 }, 29: { eq: 3, ts: 1, fl: 2, ty: 2 }, 30: { eq: 3, ts: 3, fl: 2, ty: 3 },
+        31: { eq: 2, ts: 2, fl: 2, ty: 2 }, 32: { eq: 2, ts: 2, fl: 2, ty: 2 }, 33: { eq: 2, ts: 2, fl: 3, ty: 2 },
+        34: { eq: 2, ts: 2, fl: 3, ty: 2 }, 35: { eq: 2, ts: 2, fl: 2, ty: 2 }, 36: { eq: 3, ts: 4, fl: 2, ty: 3 },
+        37: { eq: 3, ts: 2, fl: 2, ty: 3 }, 38: { eq: 3, ts: 3, fl: 2, ty: 3 }, 39: { eq: 3, ts: 4, fl: 3, ty: 4 },
+        40: { eq: 2, ts: 2, fl: 3, ty: 3 }, 41: { eq: 2, ts: 2, fl: 2, ty: 3 }, 42: { eq: 2, ts: 3, fl: 2, ty: 4 },
+        43: { eq: 2, ts: 2, fl: 3, ty: 3 }, 44: { eq: 2, ts: 2, fl: 2, ty: 3 }, 45: { eq: 2, ts: 3, fl: 2, ty: 4 },
+        46: { eq: 2, ts: 3, fl: 2, ty: 4 }, 47: { eq: 2, ts: 3, fl: 2, ty: 5 },
+      };
+
+      function riskPips(v) {
+        let s = '<span class="pip-bar">';
+        for (let i = 1; i <= 5; i++) s += `<span class="pip${i <= v ? ' pip-on' : ''}" data-lv="${v}"></span>`;
+        return s + '</span>';
+      }
+      function riskTotal(r) { return r.eq + r.ts + r.fl + r.ty; }
+      function riskBadge(total) {
+        if (total <= 8) return { cls: 'low', label: '低' };
+        if (total <= 12) return { cls: 'mid', label: '中' };
+        return { cls: 'high', label: '高' };
+      }
+
+      /* ══════════════════════════════════════════════════════
+         🧮 LOGIC
+         ══════════════════════════════════════════════════════ */
+      function calcWeights(rawScores) {
+        const total = Object.values(rawScores).reduce((a, b) => a + b, 0) || 1;
+        const pct = {};
+        CATS.forEach(c => { pct[c.key] = Math.round(rawScores[c.key] / total * 100); });
+        // fix rounding
+        const sum = Object.values(pct).reduce((a, b) => a + b, 0);
+        if (sum !== 100) {
+          const mk = Object.keys(pct).reduce((a, b) => pct[a] > pct[b] ? a : b);
+          pct[mk] += (100 - sum);
+        }
+        return pct;
+      }
+
+      function determineType(weights) {
+        // Find top 2 weight keys
+        const sorted = Object.entries(weights).sort((a, b) => b[1] - a[1]);
+        const top2 = [sorted[0][0], sorted[1][0]];
+        // Match type by keys overlap
+        let best = null, bestScore = -1;
+        TYPES.forEach(t => {
+          const overlap = t.keys.filter(k => top2.includes(k)).length;
+          // tie-break by actual weight sum
+          const wsum = t.keys.reduce((s, k) => s + (weights[k] || 0), 0);
+          const score = overlap * 10 + wsum / 10;
+          if (score > bestScore) { bestScore = score; best = t; }
+        });
+        return best;
+      }
+
+      function calcTotal(scores, weights) {
+        const total = Object.values(weights).reduce((a, b) => a + b, 0) || 1;
+        return Math.round(Object.keys(weights).reduce((s, k) => s + (scores[k] || 0) * (weights[k] || 0), 0) / total);
+      }
+
+      function getRanked(weights) {
+        return [...PREFECTURES]
+          .map(p => ({ ...p, total: calcTotal(p.scores, weights) }))
+          .sort((a, b) => b.total - a.total)
+          .map((p, i) => ({ ...p, rank: i + 1 }));
+      }
+
+      /* ══════════════════════════════════════════════════════
+         � PREFECTURE COMMENTS (type-agnostic one-liners)
+         ══════════════════════════════════════════════════════ */
+      const PREF_COMMENTS = {
+        "北海道": "広大な自然とコスパの良さが共存する、のびのびライフの最前線。",
+        "青森県": "澄んだ空気と静かな暮らし。自分のペースで生きるには最高の環境。",
+        "岩手県": "山・川・海がそろう自然環境と、程よい田舎感が心地よい県。",
+        "宮城県": "仙台を中心に地方都市の利便性と自然のバランスが取れた穴場。",
+        "秋田県": "物価が安く静かな暮らしが魅力。移住者支援も手厚い。",
+        "山形県": "山・温泉・食。コスパ最強の豊かな暮らしが待っている。",
+        "福島県": "広大な土地と多様な自然環境。首都圏へのアクセスも意外と良好。",
+        "茨城県": "東京通勤圏内でありながらコスパ抜群。農業・自然も豊富。",
+        "栃木県": "日光・那須など観光地も多く、自然の中で暮らしながら首都へ出られる。",
+        "群馬県": "温泉天国で生活費も安め。高速道路で東京まで約2時間。",
+        "埼玉県": "都内へのアクセス最強。人口も多く、何でもそろう都市と郊外の中間地点。",
+        "千葉県": "海・山・都市が全部ある。キャリアを維持しながら自然に近づける。",
+        "東京都": "チャンス・刺激・人脈。全部ここにある。その分コストも高い。",
+        "神奈川県": "横浜・湘南の魅力と都心アクセスを両立した、最も「ちょうどいい」選択肢。",
+        "新潟県": "コメ・酒・海鮮が最高レベル。落ち着いた暮らしを求める人向け。",
+        "富山県": "全国屈指の住みやすさ。共働き環境・子育て支援が充実している。",
+        "石川県": "金沢の文化と自然が融合。感度の高い暮らしが送れる地方都市。",
+        "福井県": "幸福度ランキング常連。コンパクトで暮らしやすいが情報は少なめ。",
+        "山梨県": "富士山を日常にする生活。アウトドア派には理想的な立地。",
+        "長野県": "移住者人気No.1クラス。自然・食・コミュニティのすべてが揃う。",
+        "岐阜県": "飛騨・白川郷の文化と名古屋へのアクセス。隠れた優良立地。",
+        "静岡県": "富士山・海・温泉。移住者に人気で都市機能もそろっている。",
+        "愛知県": "製造業の中心地で求人が豊富。キャリアを積みながら家も買いやすい。",
+        "三重県": "伊勢神宮・海・山。都市部からの移住先として注目度が上昇中。",
+        "滋賀県": "琵琶湖沿いの暮らしと大阪・京都へのアクセス。ちょうどいいバランス。",
+        "京都府": "文化・歴史・大学。刺激的な知的環境の中で暮らしたい人向け。",
+        "大阪府": "コスパよく都市を楽しめる。食・エンタメ・人の密度が高い。",
+        "兵庫県": "神戸の洗練さと自然の多様性。関西で最も住み方の選択肢が広い。",
+        "奈良県": "静かな住宅地と歴史的景観。大阪・京都通勤に使える隠れた良質県。",
+        "和歌山県": "海・山・温泉が揃う最高のQOL候補地。首都圏からの移住先として人気。",
+        "鳥取県": "日本一人口が少ない分、自然とのコントラストが際立つ。静寂を求める人向け。",
+        "島根県": "出雲・津和野など歴史深く、都市の喧騒から完全に離れたい人向け。",
+        "岡山県": "晴れの国で温暖。医療・教育・交通インフラが地方にしては充実している。",
+        "広島県": "広島市を中心に地方中核都市として機能。交通・文化・食のバランスが良い。",
+        "山口県": "本州の端で静かに生きる。海産物と歴史に恵まれた独特の環境。",
+        "徳島県": "サーファーやリモートワーカーに人気。自然と接続環境の両立が意外と優秀。",
+        "香川県": "うどん・瀬戸内海・温暖な気候。コンパクトに整ったちょうどいい県。",
+        "愛媛県": "松山を中心に地方都市の利便性と豊かな自然が共存している。",
+        "高知県": "日本最後の清流・四万十川。自由な気質の移住者が集まるワイルドな県。",
+        "福岡県": "地方最強の都市機能と西日本のハブ。スタートアップもカルチャーも熱い。",
+        "佐賀県": "温泉・佐賀牛・有田焼。静かだが意外と生活インフラが整っている。",
+        "長崎県": "坂の街と海の絶景。歴史的文化と離島の豊かさが共存。",
+        "熊本県": "阿蘇の雄大さと熊本市の都市機能。半導体産業で経済成長中。",
+        "大分県": "温泉日本一。働き方・暮らし方を見直したい人に最適な環境。",
+        "宮崎県": "日照時間が長くサーフィンも盛ん。ゆっくりとした暮らしのリセットに最適。",
+        "鹿児島県": "桜島を望む風景と南国の空気。コスパよく豊かな自然の中で生きられる。",
+        "沖縄県": "海・空・人の温かさ。日本でいちばん「ゆる」く生きられる場所。",
+      };
+
+      /* ══════════════════════════════════════════════════════
+         �🖼 SCREENS
+         ══════════════════════════════════════════════════════ */
+      let currentScreen = 'top';
+
+      function showScreen(id, pushState = true) {
+        // Fade out current screen, then switch
+        const current = document.querySelector('.screen.active');
+        if (current) {
+          current.style.opacity = '0';
+          setTimeout(() => {
+            document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+            const next = document.getElementById('screen-' + id);
+            next.classList.add('active');
+            // Force reflow before fade in
+            void next.offsetWidth;
+            next.style.opacity = '1';
+            window.scrollTo(0, 0);
+          }, 150);
+        } else {
+          document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+          document.getElementById('screen-' + id).classList.add('active');
+          window.scrollTo(0, 0);
+        }
+
+        // Push browser history state
+        if (pushState && id !== currentScreen) {
+          window.history.pushState({ screen: id }, '', '');
+        }
+        currentScreen = id;
+
+        // Show/hide footer
+        const footer = document.getElementById('site-footer');
+        if (footer) footer.style.display = (id === 'result' || id === 'compat') ? 'block' : 'none';
+      }
+
+      // Handle browser back button
+      window.addEventListener('popstate', (e) => {
+        if (e.state && e.state.screen) {
+          showScreen(e.state.screen, false);
+        } else {
+          showScreen('top', false);
+        }
+      });
+
+      /* ══════════════════════════════════════════════════════
+         🔑 PREMIUM STATE
+         オーナー:   ?owner=KEY → SHA-256ハッシュ照合 → localStorage
+         購入ユーザ: Stripe success_url に ?session_id={CHECKOUT_SESSION_ID}
+                     → サーバーで検証後 ?paid=1&token=HMAC を付与
+                     → クライアント側はtokenをlocalStorageに保存
+         招待ユーザ: #share=.. → セッション中のみ無料
+         ══════════════════════════════════════════════════════ */
+      // オーナーキーのSHA-256ハッシュ（平文をソースに置かない）
+      const OWNER_HASH = '9792276ed449124edc5380017fcd09c76717b771a371abf96da62f09e65dcb1f';
+
+      async function sha256(str) {
+        const buf = await crypto.subtle.digest('SHA-256',
+          new TextEncoder().encode(str));
+        return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+      }
+
+      let isPremium = false;
+      let partnerData = null;
+      let premiumReady = Promise.resolve();
+
+      premiumReady = (async function initPremium() {
+        const params = new URLSearchParams(location.search);
+
+        // オーナー認証（ハッシュ照合）
+        const ownerInput = params.get('owner');
+        if (ownerInput) {
+          const hash = await sha256(ownerInput);
+          if (hash === OWNER_HASH) {
+            localStorage.setItem('sumi-owner-hash', hash);
+          }
+          window.history.replaceState({}, '', location.pathname + location.hash);
+        }
+        if (localStorage.getItem('sumi-owner-hash') === OWNER_HASH) { isPremium = true; return; }
+
+        // Stripe購入後: ?paid=1&token=XXX
+        // token はサーバー側でHMAC生成して付与する想定
+        // サーバー未実装の場合のフォールバック: ?paid=1 のみでも受け付ける
+        // TODO: サーバーサイド実装後、token検証を有効化
+        const paidFlag = params.get('paid');
+        const paidToken = params.get('token');
+        if (paidFlag === '1') {
+          // tokenがある場合は検証（サーバー実装後に有効化）
+          // if (paidToken) { verify with server... }
+          localStorage.setItem('sumi-unlocked', '1');
+          if (paidToken) localStorage.setItem('sumi-token', paidToken);
+          window.history.replaceState({}, '', location.pathname + location.hash);
+          // 結果復元
+          const saved = sessionStorage.getItem('sumi-result-backup');
+          if (saved) {
+            try {
+              const bk = JSON.parse(saved);
+              scores = bk.scores;
+              isPremium = true;
+              // DOM ready後に結果画面表示
+              if (document.readyState === 'loading') {
+                await new Promise(r => document.addEventListener('DOMContentLoaded', r, { once: true }));
+              }
+              showResult();
+              setTimeout(() => showToast('🎉 全機能が解放されました！'), 400);
+              return;
+            } catch (e) {
+              setTimeout(() => showToast('🎉 全機能が解放されました！'), 600);
+            }
+            sessionStorage.removeItem('sumi-result-backup');
+          } else {
+            setTimeout(() => showToast('🎉 全機能が解放されました！'), 600);
+          }
+        }
+        if (localStorage.getItem('sumi-unlocked') === '1') { isPremium = true; return; }
+
+        // 相性リンク（セッション限定プレミアム）
+        const hash = location.hash;
+        if (hash.startsWith('#share=')) {
+          try {
+            partnerData = JSON.parse(decodeURIComponent(atob(hash.slice(7))));
+            isPremium = true;
+          } catch (e) { partnerData = null; }
+        }
+      })();
+
+      /* ── TOP ── */
+      function initTop() {
+        const wrap = document.getElementById('top-types');
+        wrap.innerHTML = TYPES.map(t =>
+          `<div class="top-type-chip" style="background:${t.color}22;border:1px solid ${t.color}55;color:${t.color}">${t.emoji} ${t.name}</div>`
+        ).join('');
+        if (partnerData) {
+          const banner = document.getElementById('partner-banner');
+          if (banner) {
+            banner.innerHTML = `<strong>${partnerData.e} ${partnerData.n}</strong> さんから届きました！<br>診断して相性をチェックしよう 👇`;
+            banner.style.display = 'block';
+          }
+        }
+      }
+
+      /* ── QUIZ ── */
+      function startQuiz() {
+        qIndex = 0;
+        scores = { cost: 0, career: 0, nature: 0, infra: 0, community: 0, future: 0 };
+        answerHistory = [];
+        showScreen('quiz');
+        renderQuestion();
+      }
+
+      function renderQuestion() {
+        const q = QUESTIONS[qIndex];
+        const pct = Math.round((qIndex / QUESTIONS.length) * 100);
+        document.getElementById('btn-back').disabled = (qIndex === 0);
+        document.getElementById('q-label').textContent = `Q${qIndex + 1} / ${QUESTIONS.length}`;
+        document.getElementById('q-pct').textContent = pct + '%';
+        document.getElementById('progress-bar').style.width = pct + '%';
+        document.getElementById('progress-bar').setAttribute('aria-valuenow', pct);
+        document.getElementById('q-num').textContent = String(qIndex + 1).padStart(2, '0');
+        document.getElementById('q-text').textContent = q.text;
+        const opts = document.getElementById('q-options');
+        opts.innerHTML = q.opts.map((o, i) => `
+        <button class="btn-option quiz-anim-enter" data-i="${i}" style="animation-delay:${i * 0.05}s" aria-label="選択肢${i+1}: ${o.text}">
+          <span class="opt-icon" aria-hidden="true">${o.icon}</span>
+          <span class="opt-text">${o.text}</span>
+        </button>`).join('');
+        opts.querySelectorAll('.btn-option').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const opt = q.opts[Number(btn.dataset.i)];
+            answerHistory.push({ scores: { ...scores }, qIndex });
+            Object.entries(opt.e).forEach(([k, v]) => { scores[k] = (scores[k] || 0) + v; });
+            btn.classList.add('selected');
+            setTimeout(() => nextQuestion(), 200);
+          });
+        });
+      }
+
+      function nextQuestion() {
+        qIndex++;
+        if (qIndex >= QUESTIONS.length) showResult();
+        else renderQuestion();
+      }
+
+      /* ── RESULT ── */
+      function showResult() {
+        resultWeights = calcWeights(scores);
+        resultType = determineType(resultWeights);
+        resultRanked = getRanked(resultWeights);
+        prefShowAll = false;
+
+        // 決済後復元用にスコアをバックアップ
+        sessionStorage.setItem('sumi-result-backup', JSON.stringify({ scores }));
+
+        document.documentElement.style.setProperty('--type-color', resultType.color);
+        document.getElementById('result-emoji').textContent = resultType.emoji;
+        document.getElementById('result-type-name').textContent = resultType.name;
+        document.getElementById('result-catch').textContent = resultType.catch;
+        document.getElementById('result-tags').innerHTML = resultType.tags.map(t => `<span class="result-tag">${t}</span>`).join('');
+        document.getElementById('result-desc').textContent = resultType.desc;
+
+        document.getElementById('weight-bars').innerHTML = CATS.map(c => {
+          const w = resultWeights[c.key];
+          return `<div class="weight-row">
+          <div class="weight-label-row">
+            <span class="weight-label">${c.icon} ${c.label}</span>
+            <span class="weight-val">${w}%</span>
+          </div>
+          <div class="weight-track"><div class="weight-fill" style="width:${w}%"></div></div>
+        </div>`;
+        }).join('');
+
+        renderPrefList();
+
+        const top5 = resultRanked.slice(0, 5).map(p => `${p.rank}位 ${p.name}(${p.total}pt)`).join('、');
+        document.getElementById('logic-content').innerHTML = `
+        <p style="margin-bottom:8px">あなたの回答から以下のウェイトを算出し、47都道府県のスコア（公的統計を偏差値化した推計値）と加重平均しています。</p>
+        <p style="margin-bottom:8px"><strong>算出ウェイト:</strong><br>${CATS.map(c => `${c.label} ${resultWeights[c.key]}%`).join(' / ')}</p>
+        <p><strong>トップ5:</strong> ${top5}</p>
+        <p style="margin-top:8px;font-size:11px;color:var(--muted)">※スコアは総務省・厚労省・国交省等の公開統計を基にした推計値です</p>`;
+
+        // アコーディオン（clone置換でリスナー重複防止）
+        ['logic', 'source'].forEach(key => {
+          const btn = document.getElementById(key + '-toggle');
+          const body = document.getElementById(key + '-body');
+          const fresh = btn.cloneNode(true);
+          btn.parentNode.replaceChild(fresh, btn);
+          fresh.addEventListener('click', () => {
+            const open = body.classList.toggle('open');
+            fresh.classList.toggle('open', open);
+          });
+        });
+
+        initRiskSection();
+        initHappinessSection();
+        showScreen('result');
+      }
+
+      /* ── PREF LIST ── */
+      let prefCollapsed = false; // プレミアム時の折りたたみ状態
+
+      function renderPrefList(happyRanked) {
+        // happyRanked: 幸福度補正後の配列（差分表示用）
+        const baseRanked = resultRanked;
+        const displayRanked = happyRanked || baseRanked;
+        const maxScore = displayRanked[0].total;
+        const medals = ['gold', 'silver', 'bronze'];
+        const showAll = isPremium && !prefCollapsed;
+        const TOP_N = showAll ? displayRanked.length : 5;
+
+        document.getElementById('pref-list').innerHTML = displayRanked.slice(0, TOP_N).map(p => {
+          const rankCls = medals[p.rank - 1] || '';
+          const comment = PREF_COMMENTS[p.name] || '';
+          // 差分表示（幸福度補正時）
+          let diffHtml = '';
+          if (happyRanked) {
+            const origTotal = baseRanked.find(b => b.id === p.id)?.total || p.total;
+            const diff = p.total - origTotal;
+            if (diff > 0)      diffHtml = `<span class="pref-rank-diff up">+${diff}</span>`;
+            else if (diff < 0) diffHtml = `<span class="pref-rank-diff down">${diff}</span>`;
+          }
+          return `<div class="pref-row-wrap" data-id="${p.id}">
+            <div class="pref-row">
+              <div class="pref-rank ${rankCls}">${p.rank}</div>
+              <div class="pref-name">${p.name}</div>
+              <div class="pref-bar-wrap"><div class="pref-bar" style="width:${Math.round(p.total / maxScore * 100)}%"></div></div>
+              <div class="pref-score">${p.total}${diffHtml}</div>
+              <span class="pref-chevron">▼</span>
+            </div>
+            <div class="pref-detail"><div class="pref-detail-inner">${comment}</div></div>
+          </div>`;
+        }).join('');
+
+        document.querySelectorAll('.pref-row-wrap').forEach(wrap => {
+          wrap.querySelector('.pref-row').addEventListener('click', () => {
+            wrap.classList.toggle('open');
+            wrap.querySelector('.pref-detail').classList.toggle('open');
+          });
+        });
+
+        const paywallEl  = document.getElementById('pref-paywall');
+        const paywallCta = document.getElementById('pref-paywall-cta');
+        const collapseWrap = document.getElementById('pref-collapse-wrap');
+        const collapseBtn  = document.getElementById('btn-pref-collapse');
+
+        if (isPremium) {
+          paywallEl.innerHTML = '';
+          paywallCta.style.display = 'none';
+          collapseWrap.style.display = 'block';
+          collapseBtn.textContent = prefCollapsed ? '▼ 全47都道府県を表示' : '▲ 上位5件に戻す';
+        } else {
+          paywallEl.innerHTML = resultRanked.slice(5, 8).map(p => `
+            <div class="paywall-row">
+              <div class="paywall-blur">${p.rank}位　${p.name}　${p.total}pt</div>
+              <span class="paywall-badge">🔒 プレミアム</span>
+            </div>`).join('');
+          paywallCta.style.display = 'block';
+          collapseWrap.style.display = 'none';
+        }
+      }
+
+      /* ── HAPPINESS HELPERS ── */
+      function applyHappiness(ranked) {
+        if (!happinessMode) return null;
+        const w = happinessWeight / 100;
+        return ranked
+          .map(p => {
+            const h = HAPPINESS[p.id] || 60;
+            const adjusted = Math.round(p.total * (1 - w) + h * w);
+            return { ...p, total: adjusted };
+          })
+          .sort((a, b) => b.total - a.total)
+          .map((p, i) => ({ ...p, rank: i + 1 }));
+      }
+
+      function refreshHappiness() {
+        if (!resultRanked) return;
+        const happyRanked = applyHappiness(resultRanked);
+        renderPrefList(happyRanked);
+        const head = document.getElementById('pref-card-head');
+        if (head) head.textContent = (happinessMode && isPremium)
+          ? '🗾 あなたに合う都道府県（幸福度補正済み）'
+          : '🗾 あなたに合う都道府県';
+      }
+
+      /* ── RISK TABLE ── */
+      function renderRiskTable() {
+        if (!resultRanked) return;
+        const w = riskWeight / 100;
+        const reranked = resultRanked
+          .map(p => {
+            const r = DISASTER_RISK[p.id] || { eq: 3, ts: 2, fl: 3, ty: 2 };
+            const rawRisk = riskTotal(r);
+            const riskPenalty = (rawRisk - 4) / 16;
+            const adjusted = Math.round(p.total * (1 - w) + (1 - riskPenalty) * 100 * w);
+            return { ...p, r, adjusted };
+          })
+          .sort((a, b) => b.adjusted - a.adjusted)
+          .map((p, i) => ({ ...p, newRank: i + 1 }));
+
+        document.getElementById('risk-tbody').innerHTML = reranked.slice(0, 5).map(p => {
+          const r = p.r;
+          const badge = riskBadge(riskTotal(r));
+          const diff = p.rank - p.newRank;
+          const diffHtml = diff > 0
+            ? `<span class="rank-diff up">↑${diff}</span>`
+            : diff < 0
+              ? `<span class="rank-diff down">↓${Math.abs(diff)}</span>`
+              : `<span class="rank-diff same">±0</span>`;
+          return `<tr>
+          <td>${p.newRank}</td><td>${p.name}</td>
+          <td>${riskPips(r.eq)}</td><td>${riskPips(r.ts)}</td>
+          <td>${riskPips(r.fl)}</td><td>${riskPips(r.ty)}</td>
+          <td><span class="risk-badge ${badge.cls}">${badge.label}</span></td>
+          <td>${diffHtml}</td>
+        </tr>`;
+        }).join('');
+      }
+
+      function initRiskSection() {
+        document.getElementById('risk-section').style.display = 'block';
+        const toggle = document.getElementById('risk-toggle');
+        const panel = document.getElementById('risk-panel');
+        const slider = document.getElementById('risk-weight-slider');
+        const sliderVal = document.getElementById('risk-weight-val');
+
+        const freshToggle = toggle.cloneNode(true);
+        toggle.parentNode.replaceChild(freshToggle, toggle);
+        freshToggle.addEventListener('click', function () {
+          const open = panel.classList.toggle('is-open');
+          freshToggle.classList.toggle('is-open', open);
+          if (open) renderRiskTable();
+        });
+
+        const freshSlider = slider.cloneNode(true);
+        slider.parentNode.replaceChild(freshSlider, slider);
+        freshSlider.addEventListener('input', function () {
+          riskWeight = Number(this.value);
+          document.getElementById('risk-weight-val').textContent = riskWeight + '%';
+          renderRiskTable();
+        });
+      }
+
+      function initHappinessSection() {
+        const btn = document.getElementById('btn-happiness');
+        const panel = document.getElementById('happiness-panel');
+        const slider = document.getElementById('happiness-slider');
+        if (!btn || !panel || !slider) return;
+
+        btn.innerHTML = isPremium ? '😊 幸福度を考慮する' : '🔒 幸福度を考慮する';
+
+        const freshBtn = btn.cloneNode(true);
+        btn.parentNode.replaceChild(freshBtn, btn);
+        freshBtn.addEventListener('click', () => {
+          if (!isPremium) { openUnlockModal(); return; }
+          happinessMode = !happinessMode;
+          freshBtn.classList.toggle('is-active', happinessMode);
+          panel.classList.toggle('is-open', happinessMode);
+          refreshHappiness();
+          // パネルが開いたらスクロール
+          if (happinessMode) {
+            setTimeout(() => {
+              document.getElementById('happiness-wrap').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }, 50);
+          }
+        });
+
+        // 折りたたみボタン
+        const collapseBtn = document.getElementById('btn-pref-collapse');
+        if (collapseBtn) {
+          const freshCollapse = collapseBtn.cloneNode(true);
+          collapseBtn.parentNode.replaceChild(freshCollapse, collapseBtn);
+          freshCollapse.addEventListener('click', () => {
+            prefCollapsed = !prefCollapsed;
+            refreshHappiness();
+            if (!prefCollapsed) {
+              // 展開時は先頭に戻す
+              document.getElementById('pref-list').scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+          });
+        }
+
+        const freshSlider = slider.cloneNode(true);
+        slider.parentNode.replaceChild(freshSlider, slider);
+        freshSlider.addEventListener('input', function () {
+          happinessWeight = Number(this.value);
+          document.getElementById('happiness-slider-val').textContent = happinessWeight + '%';
+          refreshHappiness();
+        });
+      }
+
+      /* ── SHARE ── */
+      function shareResult(type) {
+        const top3  = resultRanked.slice(0, 3).map(p => `${p.rank}位 ${p.name}`).join('・');
+        const wDesc = CATS.map(c => `${c.label}${resultWeights[c.key]}%`).join(' / ');
+        const siteUrl = 'https://sumitype.com';
+        const shareText = [
+          `${resultType.emoji} ${resultType.name}`,
+          `「${resultType.catch}」`,
+          ``,
+          `🏆 ${top3}`,
+          ``,
+          `#すみタイプ診断`,
+          siteUrl,
+        ].join('\n');
+        const copyText = [
+          `🗾 すみタイプ診断の結果`,
+          ``,
+          `${resultType.emoji} ${resultType.name}`,
+          `「${resultType.catch}」`,
+          ``,
+          `🏆 おすすめ都道府県`,
+          top3,
+          ``,
+          `📍 価値観ウェイト`,
+          wDesc,
+          ``,
+          `#すみタイプ診断`,
+          siteUrl,
+        ].join('\n');
+        if (type === 'x') {
+          window.open(`https://twitter.com/intent/tweet?text=${encodeURIComponent(shareText)}`, '_blank');
+        } else if (type === 'line') {
+          window.open(`https://social-plugins.line.me/lineit/share?url=${encodeURIComponent(siteUrl)}&text=${encodeURIComponent(shareText)}`, '_blank');
+        } else if (type === 'native' && navigator.share) {
+          navigator.share({ title: 'すみタイプ診断', text: shareText, url: siteUrl }).catch(() => fallbackCopy(copyText));
+        } else {
+          fallbackCopy(copyText);
+        }
+      }
+
+      function fallbackCopy(text) {
+        if (navigator.clipboard) {
+          navigator.clipboard.writeText(text).then(() => showToast('コピーしました！'));
+        } else {
+          const ta = document.createElement('textarea');
+          ta.value = text; document.body.appendChild(ta);
+          ta.select(); document.execCommand('copy'); document.body.removeChild(ta);
+          showToast('コピーしました！');
+        }
+      }
+
+      function showToast(msg) {
+        const t = document.getElementById('toast');
+        t.textContent = msg; t.classList.add('show');
+        setTimeout(() => t.classList.remove('show'), 2400);
+      }
+
+      /* ── UNLOCK MODAL ── */
+      function openUnlockModal() { document.getElementById('unlock-overlay').style.display = 'flex'; }
+      function closeUnlockModal() { document.getElementById('unlock-overlay').style.display = 'none'; }
+
+      /* ── COMPAT ── */
+      function getCompatShareURL() {
+        const payload = { t: resultType.id, e: resultType.emoji, n: resultType.name, w: resultWeights };
+        return location.origin + location.pathname + '#share=' + btoa(encodeURIComponent(JSON.stringify(payload)));
+      }
+
+      function showCompatScreen() {
+        const myW = resultWeights, ptW = partnerData.w;
+        const CIRC = 2 * Math.PI * 54;
+        let diff = 0;
+        CATS.forEach(c => { diff += Math.abs((myW[c.key] || 0) - (ptW[c.key] || 0)); });
+        const score = Math.max(0, Math.round(100 - (diff / CATS.length) * 1.4));
+
+        let title, catchTxt;
+        if (score >= 85) { title = '超高相性 💞'; catchTxt = '住み方の価値観がほぼ一致。一緒に暮らすイメージがしやすい。'; }
+        else if (score >= 70) { title = '高相性 🌸'; catchTxt = '大切なところで共感できる。違いも個性として受け入れられそう。'; }
+        else if (score >= 55) { title = 'ほどよい距離感 🍀'; catchTxt = '似てる部分と違う部分が混在。話し合いが大事になる。'; }
+        else if (score >= 40) { title = '刺激的な関係 ⚡'; catchTxt = '価値観の違いが大きい。引き合う面もあるがすれ違いに注意。'; }
+        else { title = 'チャレンジャー 🔥'; catchTxt = 'かなり異なる住み方観。理解し合う過程が関係を深める。'; }
+
+        const color = score >= 70 ? '#ff6bbd' : score >= 55 ? '#6bcb77' : score >= 40 ? '#ffd93d' : '#ff6b6b';
+        const fg = document.getElementById('compat-circle-fg');
+        fg.setAttribute('stroke-dasharray', CIRC);
+        fg.setAttribute('stroke-dashoffset', CIRC);
+        setTimeout(() => { fg.setAttribute('stroke-dashoffset', CIRC * (1 - score / 100)); fg.setAttribute('stroke', color); }, 80);
+
+        const pctEl = document.getElementById('compat-score-pct');
+        pctEl.textContent = score + '%'; pctEl.style.color = color;
+        document.getElementById('compat-title').textContent = title;
+        document.getElementById('compat-catch').textContent = catchTxt;
+        document.getElementById('compat-my-name').textContent = resultType.emoji + ' ' + resultType.name;
+        document.getElementById('compat-partner-name').textContent = partnerData.e + ' ' + partnerData.n;
+        document.getElementById('compat-legend-a').textContent = resultType.name;
+        document.getElementById('compat-legend-b').textContent = partnerData.n;
+        document.getElementById('compat-dims').innerHTML = CATS.map(c => {
+          const a = myW[c.key] || 0, b = ptW[c.key] || 0;
+          const icon = Math.abs(a - b) <= 10 ? '✅' : Math.abs(a - b) <= 25 ? '🔶' : '❌';
+          return `<div class="compat-dim-row">
+          <span class="compat-dim-label">${c.icon} ${c.label}</span>
+          <span class="compat-dim-a">${a}%</span>
+          <span class="compat-dim-icon">${icon}</span>
+          <span class="compat-dim-b">${b}%</span>
+        </div>`;
+        }).join('');
+        document.documentElement.style.setProperty('--type-color', color);
+        showScreen('compat');
+      }
+
+      /* ── IMAGE CARD ── */
+      async function generateAndDownloadImage() {
+        // Ensure fonts are loaded before drawing
+        try {
+          await document.fonts.ready;
+        } catch(e) { /* fallback: proceed anyway */ }
+
+        const canvas = document.createElement('canvas');
+        canvas.width = 1080; canvas.height = 1080;
+        const ctx = canvas.getContext('2d');
+        const dark = document.documentElement.getAttribute('data-theme') === 'dark';
+        const bg = dark ? '#0e0e12' : '#f5f4f0';
+        const txt = dark ? '#f0eff8' : '#1a1a2e';
+        const mut = dark ? '#6e6e88' : '#8888aa';
+        const tc = resultType.color;
+        const dispFont = "'Dela Gothic One', sans-serif";
+        const bodyFont = "'Zen Kaku Gothic New', sans-serif";
+
+        ctx.fillStyle = bg; ctx.fillRect(0, 0, 1080, 1080);
+        const grd = ctx.createRadialGradient(540, 380, 0, 540, 380, 520);
+        grd.addColorStop(0, tc + '35'); grd.addColorStop(1, 'transparent');
+        ctx.fillStyle = grd; ctx.fillRect(0, 0, 1080, 1080);
+
+        ctx.textAlign = 'center';
+        ctx.fillStyle = mut; ctx.font = `26px ${bodyFont}`;
+        ctx.fillText('すみタイプ診断', 540, 70);
+        ctx.strokeStyle = mut + '44'; ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.moveTo(160, 96); ctx.lineTo(920, 96); ctx.stroke();
+
+        ctx.font = '160px serif'; ctx.fillText(resultType.emoji, 540, 300);
+        ctx.fillStyle = tc; ctx.font = `bold 72px ${dispFont}`;
+        ctx.fillText(resultType.name, 540, 400);
+        ctx.fillStyle = mut; ctx.font = `30px ${bodyFont}`;
+        const ct = resultType.catch.length > 26 ? resultType.catch.slice(0, 26) + '…' : resultType.catch;
+        ctx.fillText(ct, 540, 454);
+
+        ctx.beginPath(); ctx.moveTo(160, 500); ctx.lineTo(920, 500); ctx.stroke();
+        ctx.fillStyle = mut; ctx.font = `26px ${bodyFont}`;
+        ctx.fillText('🏆 おすすめ都道府県', 540, 556);
+        const mColors = ['#ffd93d', '#b0bec5', '#cd7f32'];
+        const mIcons = ['🥇', '🥈', '🥉'];
+        resultRanked.slice(0, 3).forEach((p, i) => {
+          ctx.fillStyle = mColors[i]; ctx.font = `bold 46px ${bodyFont}`;
+          ctx.fillText(mIcons[i] + ' ' + p.name, 540, 634 + i * 76);
+        });
+
+        // Footer
+        ctx.fillStyle = mut + '44';
+        ctx.beginPath(); ctx.moveTo(160, 880); ctx.lineTo(920, 880); ctx.stroke();
+        ctx.fillStyle = txt; ctx.font = `bold 22px ${dispFont}`;
+        ctx.fillText('sumitype.com', 540, 920);
+        ctx.fillStyle = mut + '88'; ctx.font = `24px ${bodyFont}`;
+        ctx.fillText('#すみタイプ診断', 540, 960);
+
+        const link = document.createElement('a');
+        link.download = 'sumityp-' + resultType.id + '.png';
+        link.href = canvas.toDataURL('image/png');
+        link.click();
+        showToast('🖼️ 画像を保存しました！');
+      }
+
+      /* ── THEME TOGGLE ── */
+      (function () {
+        const cb = document.getElementById('theme-checkbox');
+        const thumb = document.getElementById('toggle-thumb');
+        const html = document.documentElement;
+        function applyTheme(dark) {
+          dark ? html.setAttribute('data-theme', 'dark') : html.removeAttribute('data-theme');
+          thumb.textContent = dark ? '🌙' : '☀️';
+          cb.checked = dark;
+        }
+        applyTheme(localStorage.getItem('sumi-theme') === 'dark');
+        cb.addEventListener('change', () => {
+          applyTheme(cb.checked);
+          localStorage.setItem('sumi-theme', cb.checked ? 'dark' : 'light');
+        });
+      })();
+
+      /* ══ INIT（リスナーはここに1回だけ） ══ */
+      document.getElementById('btn-back').addEventListener('click', () => {
+        if (answerHistory.length === 0) return;
+        const prev = answerHistory.pop();
+        scores = prev.scores; qIndex = prev.qIndex;
+        renderQuestion();
+      });
+
+      document.getElementById('unlock-close').addEventListener('click', closeUnlockModal);
+      document.getElementById('unlock-overlay').addEventListener('click', e => {
+        if (e.target === e.currentTarget) closeUnlockModal();
+      });
+
+
+      // ペイウォール内ボタン → モーダル
+      document.getElementById('pref-paywall-cta').addEventListener('click', e => {
+        if (!isPremium && e.target.closest('#btn-unlock-all')) {
+          openUnlockModal();
+        }
+      });
+
+      // 結果画面ボタン（1回だけ設定）
+      document.getElementById('btn-share-x').addEventListener('click', () => shareResult('x'));
+      document.getElementById('btn-share-line').addEventListener('click', () => shareResult('line'));
+      document.getElementById('btn-share-native').addEventListener('click', () => shareResult('native'));
+      document.getElementById('btn-retry').addEventListener('click', startQuiz);
+      document.getElementById('btn-img-save').addEventListener('click', generateAndDownloadImage);
+      document.getElementById('btn-compat-share').addEventListener('click', () => {
+        if (partnerData) {
+          showCompatScreen();
+        } else {
+          const url = getCompatShareURL();
+          if (navigator.share) {
+            navigator.share({ title: 'すみタイプ診断', text: '住み方の価値観を比べてみよう！', url })
+              .catch(() => { fallbackCopy(url); showToast('🔗 リンクをコピーしました！'); });
+          } else {
+            fallbackCopy(url);
+            showToast('🔗 リンクをコピー！パートナーに送ってね');
+          }
+        }
+      });
+
+      document.getElementById('btn-back-top').addEventListener('click', () => showScreen('top'));
+
+      // 相性スクリーン
+      document.getElementById('btn-compat-retry').addEventListener('click', startQuiz);
+      document.getElementById('btn-compat-back').addEventListener('click', () => showScreen('result'));
+
+      // Premium初期化を待ってからinitTop
+      premiumReady.then(() => {
+        initTop();
+      });
+      document.getElementById('btn-start').addEventListener('click', startQuiz);
+
+      // 寄付先タップでコピー
+      document.querySelectorAll('.donate-id, .donate-addr').forEach(el => {
+        el.addEventListener('click', () => {
+          fallbackCopy(el.textContent.trim());
+          showToast('📋 コピーしました');
+        });
+      });
+
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,16 @@
+name = "sumitype-report"
+main = "worker.js"
+compatibility_date = "2024-11-01"
+
+[[kv_namespaces]]
+binding = "REPORTS"
+id = "<your-kv-namespace-id>"
+
+[vars]
+# Comma-separated promo codes that unlock a free report
+PROMO_CODES = "PREVIEW"
+
+# Secrets are set via the CLI, not committed:
+#   wrangler secret put STRIPE_SECRET_KEY
+#   wrangler secret put CLAUDE_API_KEY
+#   wrangler secret put RESEND_API_KEY

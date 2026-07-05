@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ページが見つかりません ─ すみタイプ診断</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🗾</text></svg>">
+  <link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f5f4f0; --surface: #ffffff; --border: #e0dfe8;
+      --text: #1a1a2e; --muted: #8888aa;
+    }
+    [data-theme="dark"] {
+      --bg: #0e0e12; --surface: #16161e; --border: #2a2a36;
+      --text: #f0eff8; --muted: #6e6e88;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg); color: var(--text);
+      font-family: 'Zen Kaku Gothic New', sans-serif;
+      min-height: 100vh; line-height: 1.8;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .container {
+      max-width: 640px; margin: 0 auto;
+      padding: 48px 24px 80px; text-align: center;
+    }
+    .code {
+      font-size: 72px; font-weight: 700; line-height: 1;
+      background: linear-gradient(135deg, #6366f1, #a855f7);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text; margin-bottom: 16px;
+    }
+    h1 {
+      font-size: 22px; font-weight: 700;
+      margin-bottom: 12px; line-height: 1.4;
+    }
+    p { font-size: 14px; color: var(--muted); margin-bottom: 32px; }
+    .back-home {
+      display: inline-block; padding: 12px 32px;
+      background: var(--text); color: var(--bg);
+      text-decoration: none; font-size: 14px; font-weight: 700;
+      border-radius: 8px; transition: opacity 0.2s;
+    }
+    .back-home:hover { opacity: 0.8; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="code">404</div>
+    <h1>ページが見つかりません</h1>
+    <p>お探しのページは存在しないか、移動した可能性があります。</p>
+    <a class="back-home" href="/">トップページに戻る</a>
+  </div>
+</body>
+</html>

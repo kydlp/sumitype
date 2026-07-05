@@ -1,0 +1,16 @@
+# Cloudflare / wrangler — real config holds KV namespace ID + promo codes
+.wrangler/
+wrangler.toml
+
+# Local tooling / agent state
+.claude/
+.playwright-mcp/
+node_modules/
+
+# Internal notes (not for the public repo)
+改善プラン.md
+
+# OS cruft
+.DS_Store
+Thumbs.db
+*.log
