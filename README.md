@@ -222,11 +222,11 @@ MBTIバイアスを20%の重みで最後にミックス
        │ レポート要求(/verify に diagnostic を POST)
        ▼
 ┌────────────────────── Cloudflare Worker (api.sumitype.com) ──────────────────────┐
-│ /create-checkout  … Stripe Checkout セッション作成                                 │
+│ /create-checkout  … Stripe Checkout セッション作成                                │
 │ /verify           … 決済確認 or プロモコード検証 → Claude Haiku でレポート生成      │
-│ /report/:id       … KV からレポート取得(内部フィールドは除外して返す)             │
-│ /email-status/:id … メール生成の進捗ポーリング                                    │
-│ 保護: session_id の単回消費 / 無料経路の IP レート制限 / 内部エンドポイント非公開    │
+│ /report/:id       … KV からレポート取得(内部フィールドは除外して返す)     　         │
+│ /email-status/:id … メール生成の進捗ポーリング                                     │
+│ 保護: session_id の単回消費 / 無料経路の IP レート制限 / 内部エンドポイント非公開     │
 └──────────────────────────────────────────────────────────────────────────────────┘
        │                                   │
        ▼                                   ▼
